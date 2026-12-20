@@ -34,7 +34,7 @@ This is a written-out version of the proof formalized in Lean 4 + Mathlib ([`Cat
 \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} = \sum_{k=0}^{\infty} d_k B^{\,n-k} .
 ```
 
-The terms with $k \le n$ form an integer whose last base-$B$ digit is $d_n = C_n$. The coefficient $d_{n+1}$ is zero, and the remaining coefficients are negative and small compared with the powers of $B$. So the terms with $k > n$ add up to a number in $(-1, 0]$, and taking the ceiling removes them.
+The terms with $k \le n$ form an integer whose last base $B$ digit is $d_n = C_n$. The coefficient $d_{n+1}$ is zero, and the remaining coefficients are negative and small compared with the powers of $B$. So the terms with $k > n$ add up to a number in $(-1, 0]$, and taking the ceiling removes them.
 
 The base $4^{n+1}$ is not special. Sections 1–4 prove the formula for a general base $B$ under a condition on the tail, and Section 5 turns this into an exact statement:
 
@@ -78,7 +78,7 @@ V = \frac{64^{5}\cdot 62}{63^{4}} = 4225.99872\ldots,\qquad \lceil V\rceil = 422
 
 so $4226 \bmod 64 = 2 = C_2$. The base-64 digits 1, 2, 2 are exactly the coefficients $d_0, d_1, d_2$ defined below.
 
-| $n$ | $B$ | $V$ | base-$B$ digits of $\lceil V\rceil$ | $\lceil V\rceil \bmod B$ | $C_n$ |
+| $n$ | $B$ | $V$ | base $B$ digits of $\lceil V\rceil$ | $\lceil V\rceil \bmod B$ | $C_n$ |
 | --- | --- | --- | --- | --- | --- |
 | 0 | 4 | 0.888… | 1 | 1 | 1 |
 | 1 | 16 | 16.9908… | 1, 1 | 1 | 1 |
@@ -362,7 +362,7 @@ Lean: [`catalan_eq_ceil_mod_iff`](../lean/CatalanDigit.lean#L336-L368), [`catala
 
 Lean: [`catalan_eq_ceil_mod`](../lean/CatalanDigit.lean#L381-L392)
 
-For this base, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4)$, so the tail is very small. Moreover the base-$B$ digits of $\lceil V \rceil$ are exactly $d_0, \dots, d_n$: row $n$ of Catalan's triangle (Proposition 6 below).
+For this base, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4)$, so the tail is very small. Moreover the base $B$ digits of $\lceil V \rceil$ are exactly $d_0, \dots, d_n$: row $n$ of Catalan's triangle (Proposition 6 below).
 
 > **Corollary 3 (base $4^n$).** For every integer $n \ge 1$,
 >
@@ -378,7 +378,7 @@ For this base, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4)$, so the tail is 
 
 Examples:
 
-| $n$ | $B$ | $V$ | base-$B$ digits of $\lceil V\rceil$ | $\lceil V\rceil \bmod B$ | $C_n$ |
+| $n$ | $B$ | $V$ | base $B$ digits of $\lceil V\rceil$ | $\lceil V\rceil \bmod B$ | $C_n$ |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 4 | 4.7407… | 1, 1 | 1 | 1 |
 | 2 | 16 | 289.9765… | 1, 2, 2 | 2 | 2 |
@@ -387,7 +387,7 @@ Examples:
 
 ### All the digits
 
-Whenever the formula holds, every base-$B$ digit of $\lceil V \rceil$ can be read off, not only the last one.
+Whenever the formula holds, every base $B$ digit of $\lceil V \rceil$ can be read off, not only the last one.
 
 > **Proposition 6 (all the digits).** Let $n \ge 0$ and let $B \ge 3$ be an integer with $C_n < B$ and $(n, B) \ne (2, 3)$. Then
 >
@@ -395,7 +395,7 @@ Whenever the formula holds, every base-$B$ digit of $\lceil V \rceil$ can be rea
 > \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil = \sum_{k=0}^{n} d_k B^{\,n-k}, \qquad 0 \le d_k < B .
 > ```
 >
-> So for $0 \le k \le n$ the digit of $B^{n-k}$ in the base-$B$ expansion is $d_k = \binom{n+k}{k} - \binom{n+k}{k-1}$ : the digits are row $n$ of Catalan's triangle. In particular this holds for $B = 4^{n+1}$ and every $n \ge 0$.
+> So for $0 \le k \le n$ the digit of $B^{n-k}$ in the base $B$ expansion is $d_k = \binom{n+k}{k} - \binom{n+k}{k-1}$ : the digits are row $n$ of Catalan's triangle. In particular this holds for $B = 4^{n+1}$ and every $n \ge 0$.
 >
 > Lean: [`ceil_digit`](../lean/CatalanDigit.lean#L529-L549), [`catalan_triangle_digit`](../lean/CatalanDigit.lean#L551-L565)
 
@@ -407,17 +407,17 @@ The condition $C_n < B$ cannot be weakened, because $d_n = C_n$ has to be a digi
 0 \le d_0 \le d_1 \le \dots \le d_n = C_n .
 ```
 
-In this step we write $d^{(n)}_k$ for $d_k$, to show the dependence on $n$. First, $d^{(n)}_k \ge 0$ for $0 \le k \le n$. This is clear for $k = 0$. For $k = m + 1 \le n$, Lemma 1.1 gives $d^{(n)}_{m+1} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$, where $(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ and $m + 1 \le n + 1$.
+In this step we write $d_k^{(n)}$ for $d_k$, to show the dependence on $n$. First, $d_k^{(n)} \ge 0$ for $0 \le k \le n$. This is clear for $k = 0$. For $k = m + 1 \le n$, Lemma 1.1 gives $d_{m+1}^{(n)} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$, where $(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ and $m + 1 \le n + 1$.
 
 Lean: [`d_digit_bounds`](../lean/CatalanDigit.lean#L411-L429)
 
 Next, applying Pascal's rule to both terms of the ballot form of Section 1,
 
 ```math
-d^{(n)}_k = d^{(n)}_{k-1} + d^{(n-1)}_k \qquad (n \ge 1,\ k \ge 1).
+d_k^{(n)} = d_{k-1}^{(n)} + d_k^{(n-1)} \qquad (n \ge 1,\ k \ge 1).
 ```
 
-For $1 \le k \le n$ the last term is not negative: for $k \le n - 1$ by what was just shown, and for $k = n$ because $d^{(n-1)}_n = 0$ by Lemma 1.2. Hence $d^{(n)}_{k-1} \le d^{(n)}_k$, and $d^{(n)}_n = C_n$ by Lemma 1.3. So $0 \le d_k \le C_n < B$.
+For $1 \le k \le n$ the last term is not negative: for $k \le n - 1$ by what was just shown, and for $k = n$ because $d_n^{(n-1)} = 0$ by Lemma 1.2. Hence $d_{k-1}^{(n)} \le d_k^{(n)}$, and $d_n^{(n)} = C_n$ by Lemma 1.3. So $0 \le d_k \le C_n < B$.
 
 Lean: [`d_rec`](../lean/CatalanDigit.lean#L465-L475), [`d_le_succ`](../lean/CatalanDigit.lean#L477-L486), [`d_le_catalan`](../lean/CatalanDigit.lean#L488-L501)
 
@@ -435,7 +435,7 @@ and this agrees with the value of $\lceil V \rceil$ in every row of the table of
 
 Lean: [`ceil_eq_sum_of_lt`](../lean/CatalanDigit.lean#L503-L527)
 
-Since $0 \le d_k < B$, the equality $\lceil V \rceil = \sum_{k=0}^{n} d_k B^{n-k}$ is the base-$B$ expansion of $\lceil V \rceil$.
+Since $0 \le d_k < B$, the equality $\lceil V \rceil = \sum_{k=0}^{n} d_k B^{n-k}$ is the base $B$ expansion of $\lceil V \rceil$.
 
 **The base $4^{n+1}$.** Here $B \ge 4$, and $C_n \le 4^n < B$ by Lemma 1.6. ∎
 
@@ -513,7 +513,7 @@ Lean: [`centralBinom_eq_floor_mod`](../lean/CatalanDigit.lean#L855-L868)
 
 ### 7.5 All the digits
 
-As for the Catalan numbers, whenever the formula holds, every base-$B$ digit of the integer can be read off. The digits are $\binom{n}{0}, \binom{n+1}{1}, \dots, \binom{2n}{n}$, a diagonal of Pascal's triangle.
+As for the Catalan numbers, whenever the formula holds, every base $B$ digit of the integer can be read off. The digits are $\binom{n}{0}, \binom{n+1}{1}, \dots, \binom{2n}{n}$, a diagonal of Pascal's triangle.
 
 > **Proposition 7 (all the digits, central binomial coefficients).** Let $n \ge 0$ and let $B \ge \binom{2n+1}{n} + 2$ be an integer. Then
 >
@@ -521,7 +521,7 @@ As for the Catalan numbers, whenever the formula holds, every base-$B$ digit of 
 > \left\lfloor \frac{B^{2n+1}}{(B-1)^{n+1}} \right\rfloor = \sum_{k=0}^{n} \binom{n+k}{k} B^{\,n-k}, \qquad 0 \le \binom{n+k}{k} < B .
 > ```
 >
-> So for $0 \le k \le n$ the digit of $B^{n-k}$ in the base-$B$ expansion is $\binom{n+k}{k}$. In particular this holds for $B = 4^{n+1}$ and every $n \ge 0$.
+> So for $0 \le k \le n$ the digit of $B^{n-k}$ in the base $B$ expansion is $\binom{n+k}{k}$. In particular this holds for $B = 4^{n+1}$ and every $n \ge 0$.
 >
 > Lean: [`floor_digit`](../lean/CatalanDigit.lean#L886-L912), [`floor_digit_four_pow`](../lean/CatalanDigit.lean#L914-L927)
 
@@ -533,7 +533,7 @@ By Theorem 4, the condition on $B$ cannot be weakened.
 \binom{n+k}{k} = \binom{n+k}{n} \le \binom{2n}{n} \le a_0 < B ,
 ```
 
-so this is the base-$B$ expansion. The base $4^{n+1}$ satisfies the condition by Section 7.4. ∎
+so this is the base $B$ expansion. The base $4^{n+1}$ satisfies the condition by Section 7.4. ∎
 
 Lean: [`centralBinom_sum_add_tail`](../lean/CatalanDigit.lean#L626-L722), [`floor_eq_sum`](../lean/CatalanDigit.lean#L872-L884)
 

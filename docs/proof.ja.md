@@ -397,15 +397,15 @@ $\lceil V \rceil \bmod B$ の列は， $(n, B) = (2, 3)$ の行を除いて $C_n
 0 \le d_0 \le d_1 \le \dots \le d_n = C_n .
 ```
 
-この段階では， $n$ への依存を明示するために， $d_k$ を $d^{(n)}_k$ と書きます．まず， $0 \le k \le n$ のとき $d^{(n)}_k \ge 0$ です． $k = 0$ のときは明らかです． $k = m + 1 \le n$ のとき，補題 1.1 により $d^{(n)}_{m+1} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$ です．ここで $(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ で， $m + 1 \le n + 1$ です．（Lean: [`d_digit_bounds`](../lean/CatalanDigit.lean#L411-L429)）
+この段階では， $n$ への依存を明示するために， $d_k$ を $d_k^{(n)}$ と書きます．まず， $0 \le k \le n$ のとき $d_k^{(n)} \ge 0$ です． $k = 0$ のときは明らかです． $k = m + 1 \le n$ のとき，補題 1.1 により $d_{m+1}^{(n)} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$ です．ここで $(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ で， $m + 1 \le n + 1$ です．（Lean: [`d_digit_bounds`](../lean/CatalanDigit.lean#L411-L429)）
 
 次に，第 1 節の「投票数の形」の 2 つの項にそれぞれパスカルの法則を使うと
 
 ```math
-d^{(n)}_k = d^{(n)}_{k-1} + d^{(n-1)}_k \qquad (n \ge 1,\ k \ge 1)
+d_k^{(n)} = d_{k-1}^{(n)} + d_k^{(n-1)} \qquad (n \ge 1,\ k \ge 1)
 ```
 
-が得られます． $1 \le k \le n$ のとき，右辺の第 2 項は 0 以上です． $k \le n - 1$ のときは上で示したとおりで， $k = n$ のときは補題 1.2 により $d^{(n-1)}_n = 0$ だからです．よって $d^{(n)}_{k-1} \le d^{(n)}_k$ です．補題 1.3 により $d^{(n)}_n = C_n$ なので， $0 \le d_k \le C_n < B$ です．（Lean: [`d_rec`](../lean/CatalanDigit.lean#L465-L475)， [`d_le_succ`](../lean/CatalanDigit.lean#L477-L486)， [`d_le_catalan`](../lean/CatalanDigit.lean#L488-L501)）
+が得られます． $1 \le k \le n$ のとき，右辺の第 2 項は 0 以上です． $k \le n - 1$ のときは上で示したとおりで， $k = n$ のときは補題 1.2 により $d_n^{(n-1)} = 0$ だからです．よって $d_{k-1}^{(n)} \le d_k^{(n)}$ です．補題 1.3 により $d_n^{(n)} = C_n$ なので， $0 \le d_k \le C_n < B$ です．（Lean: [`d_rec`](../lean/CatalanDigit.lean#L465-L475)， [`d_le_succ`](../lean/CatalanDigit.lean#L477-L486)， [`d_le_catalan`](../lean/CatalanDigit.lean#L488-L501)）
 
 **$B \ge 8$ のとき，切り上げた値が $N$ であること．** 補題 1.7 により $C_{n+1} \le 4 C_n \le 4(B-1) < B(B-4)$ です．したがって，命題 5 の後に述べた 1 点目により， $\lceil V \rceil = N$ です．（Lean: [`ceil_eq_sum`](../lean/CatalanDigit.lean#L219-L313)）
 

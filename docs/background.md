@@ -43,7 +43,7 @@ The prototype of this kind of formula is the identity
 \binom{n}{k} = \left\lfloor \frac{(B+1)^n}{B^k} \right\rfloor \bmod B \qquad (B > 2^n) .
 ```
 
-Since $(B+1)^n = \sum_k \binom{n}{k} B^k$ and every coefficient is smaller than $B$, the base-$B$ digits of $(B+1)^n$ are exactly the binomial coefficients. Dividing by $B^k$, rounding down and reducing mod $B$ extracts the $k$-th digit.
+Since $(B+1)^n = \sum_k \binom{n}{k} B^k$ and every coefficient is smaller than $B$, the base $B$ digits of $(B+1)^n$ are exactly the binomial coefficients. Dividing by $B^k$, rounding down and reducing mod $B$ extracts the $k$-th digit.
 
 Identities of this kind are said to go back to Julia Robinson's 1952 paper "Existential definability in arithmetic" (according to Shunia and Sauras-Altuzarra), and they later became one of the ingredients in the solution of Hilbert's tenth problem (the MRDP theorem), where one needs to know that binomial coefficients are Diophantine.
 
@@ -91,7 +91,7 @@ Substituting $x = 1/B$ in a power series and multiplying by $B^{m}$ gives
 B^{m} f(1/B) = \sum_k a_k B^{m-k} .
 ```
 
-If $0 \le a_k < B$, this is a base-$B$ expansion, and each digit is a coefficient. Substituting a large number for the variable so that the coefficients line up as digits is called **Kronecker substitution**.
+If $0 \le a_k < B$, this is a base $B$ expansion, and each digit is a coefficient. Substituting a large number for the variable so that the coefficients line up as digits is called **Kronecker substitution**.
 
 A power series has infinitely many terms, so two things are needed.
 
