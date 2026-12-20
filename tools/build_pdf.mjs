@@ -17,7 +17,7 @@ import MarkdownIt from "markdown-it";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // The git tag the links in the PDFs are pinned to; keep it in step with
 // \repotag in paper/paper.tex.
-const REPO_TAG = "v1.0.0";
+const REPO_TAG = "v1.0.1";
 const REPO = `https://github.com/cia-rana/catalan-digit/blob/${REPO_TAG}/`;
 const DOCS = [
   { src: "docs/proof.md", lang: "en" },
