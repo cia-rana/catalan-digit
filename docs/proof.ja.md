@@ -174,7 +174,7 @@ d_{j+n+2} \;\ge\; -\,4^{j}\, C_{n+1}
 *証明．* $e_j = -d_{j+n+2} \ge 0$ ， $A_j = \binom{j+2n+2}{n+1}$ とおきます．補題 1.4 と同じ $M = j + 2n + 2$ について $\binom{M}{n}(j+n+2) = \binom{M}{n+1}(n+1)$ なので
 
 ```math
-(j+n+2)\, e_j = (j+n+2)\binom{M}{n+1} - (n+1)\binom{M}{n+1} = (j+1)\, A_j . \tag{1}
+(j+n+2)\, e_j = (j+n+2)\binom{M}{n+1} - (n+1)\binom{M}{n+1} = (j+1)\, A_j . \qquad (1)
 ```
 
 （Lean: [`d_tail_mul`](../lean/CatalanDigit.lean#L78-L88)）
@@ -184,7 +184,10 @@ $j = 0$ のとき，(1) は $(n+2) e_0 = \binom{2n+2}{n+1} = (n+2) C_{n+1}$ と�
 次に， $A_{j+1} (j+n+2) = A_j (j+2n+3)$ が成り立ちます．これと， $j$ および $j+1$ についての (1) から
 
 ```math
-(j+n+2)(j+n+3)\, e_{j+1} = (j+2)(j+2n+3)\, A_j \;\le\; 4(j+1)(j+n+3)\, A_j = 4\,(j+n+2)(j+n+3)\, e_j
+\begin{aligned}
+(j+n+2)(j+n+3)\, e_{j+1} &= (j+2)(j+2n+3)\, A_j \\
+&\le 4(j+1)(j+n+3)\, A_j = 4\,(j+n+2)(j+n+3)\, e_j
+\end{aligned}
 ```
 
 が得られます．不等号は， $j + 2 \le 2(j+1)$ と $j + 2n + 3 \le 2(j+n+3)$ から従います．よって $e_{j+1} \le 4 e_j$ で，帰納法により $e_j \le 4^j C_{n+1}$ です． ∎
@@ -464,7 +467,7 @@ N' = \sum_{k=0}^{n} \binom{n+k}{k} B^{\,n-k}, \qquad T' = \sum_{j=0}^{\infty} a_
 $T'$ の項はすべて正です．下からの評価には最初の 2 項だけを使い，上からの評価には公比 $2r < 1$ の等比級数との比較を使うと
 
 ```math
-\frac{a_0}{B} + \frac{a_1}{B^2} \;\le\; T' \;<\; \frac{a_0\, r}{1-2r} = \frac{a_0}{B-2} \tag{2}
+\frac{a_0}{B} + \frac{a_1}{B^2} \;\le\; T' \;<\; \frac{a_0\, r}{1-2r} = \frac{a_0}{B-2} \qquad (2)
 ```
 
 となります．（Lean: [`centralBinom_split`](../lean/CatalanDigit.lean#L738-L746)）

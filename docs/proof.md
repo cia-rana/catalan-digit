@@ -176,7 +176,7 @@ with equality for $j = 0$, that is, $d_{n+2} = -C_{n+1}$.
 *Proof.* Put $e_j = -d_{j+n+2} \ge 0$ and $A_j = \binom{j+2n+2}{n+1}$. With $M = j + 2n + 2$ as in Lemma 1.4, $\binom{M}{n}(j+n+2) = \binom{M}{n+1}(n+1)$, so
 
 ```math
-(j+n+2)\, e_j = (j+n+2)\binom{M}{n+1} - (n+1)\binom{M}{n+1} = (j+1)\, A_j . \tag{1}
+(j+n+2)\, e_j = (j+n+2)\binom{M}{n+1} - (n+1)\binom{M}{n+1} = (j+1)\, A_j . \qquad (1)
 ```
 
 Lean: [`d_tail_mul`](../lean/CatalanDigit.lean#L78-L88)
@@ -186,7 +186,10 @@ For $j = 0$ this reads $(n+2)  e_0 = \binom{2n+2}{n+1} = (n+2)  C_{n+1}$, so $e_
 Next, $A_{j+1}  (j+n+2) = A_j  (j+2n+3)$. Together with (1) for $j$ and for $j+1$,
 
 ```math
-(j+n+2)(j+n+3)\, e_{j+1} = (j+2)(j+2n+3)\, A_j \;\le\; 4(j+1)(j+n+3)\, A_j = 4\,(j+n+2)(j+n+3)\, e_j ,
+\begin{aligned}
+(j+n+2)(j+n+3)\, e_{j+1} &= (j+2)(j+2n+3)\, A_j \\
+&\le 4(j+1)(j+n+3)\, A_j = 4\,(j+n+2)(j+n+3)\, e_j ,
+\end{aligned}
 ```
 
 because $j + 2 \le 2(j+1)$ and $j + 2n + 3 \le 2(j+n+3)$. Hence $e_{j+1} \le 4  e_j$, and by induction $e_j \le 4^j  C_{n+1}$. ∎
@@ -484,7 +487,7 @@ Lean: [`choose_tail_le`](../lean/CatalanDigit.lean#L572-L590), [`choose_tail_one
 All the terms of $T'$ are positive. Keeping the first two of them for the lower bound, and comparing with a geometric series of ratio $2r < 1$ for the upper bound,
 
 ```math
-\frac{a_0}{B} + \frac{a_1}{B^2} \;\le\; T' \;<\; \frac{a_0\, r}{1-2r} = \frac{a_0}{B-2} . \tag{2}
+\frac{a_0}{B} + \frac{a_1}{B^2} \;\le\; T' \;<\; \frac{a_0\, r}{1-2r} = \frac{a_0}{B-2} . \qquad (2)
 ```
 
 Lean: [`centralBinom_split`](../lean/CatalanDigit.lean#L738-L746)
