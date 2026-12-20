@@ -160,11 +160,11 @@ The recipe "write a generating function → substitute $x = 1/B$ → extract a d
 - **Central binomial coefficients**: the formula in §1.3 (A000984).
 - **Fibonacci numbers**: from $x/(1-x-x^2)$,
 
-  ```math
-  F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod 2^{n+1}
-  ```
+```math
+F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod 2^{n+1}
+```
 
-  (checked numerically for $0 \le n < 150$). In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
+(checked numerically for $0 \le n < 150$). In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
 
 ### 3.2 A whole row of the triangle from one division
 Written in base $B$, the ceiling has not only $C_n$ as its last digit: **all** its digits are the ballot numbers $T(n,0), \dots, T(n,n)$. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
