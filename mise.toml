@@ -1,0 +1,26 @@
+[tools]
+# same version as lean/lean-toolchain (includes lake)
+lean = "4.36.0"
+# for tools/build_pdf.mjs
+node = "22"
+# for paper/paper.tex
+"github:tectonic-typesetting/tectonic" = "0.17.0"
+
+[tasks."lean:build"]
+description = "Check the Lean proof"
+dir = "{{config_root}}/lean"
+run = ["lake exe cache get", "lake build"]
+
+[tasks.links]
+description = "Update the Lean line links in docs/ and paper/"
+run = "python3 tools/update_lean_links.py"
+
+[tasks.pdf]
+description = "Build docs/proof.pdf and docs/proof.ja.pdf"
+dir = "{{config_root}}/tools"
+run = ["npm install --silent", "node build_pdf.mjs"]
+
+[tasks.paper]
+description = "Build paper/paper.pdf from paper/paper.tex"
+dir = "{{config_root}}/paper"
+run = "tectonic paper.tex"

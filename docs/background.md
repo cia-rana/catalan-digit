@@ -1,0 +1,224 @@
+# Reading the Catalan numbers as a digit: background, theory and applications
+
+[日本語版](background.ja.md) · [Proof](proof.md) · [Lean source](../lean/CatalanDigit.lean)
+
+The formula in question (listed in OEIS A000108):
+
+```math
+C_n = \left\lceil \frac{4^{(n+1)(2n+1)}\,(4^{n+1}-2)}{(4^{n+1}-1)^{n+2}} \right\rceil \bmod 4^{n+1}
+```
+
+The proof itself is in [proof.md](proof.md) and [CatalanDigit.lean](../lean/CatalanDigit.lean). This note explains where the formula comes from, which theory it rests on, and how the same method can be used elsewhere.
+
+---
+
+## 1. Background
+
+### 1.0 How it started
+The formula came up while shortening a Lean program that prints the Catalan numbers, as a code golf exercise (writing a program in as few characters as possible). Along the way, the classical trick of reading binomial coefficients as the digits of $(B+1)^m$ (§1.2) turned into the opposite move: **divide** by $(B-1)^m$, expand as a power series, and read the coefficients as digits.
+
+Writing this "dividing" idea as a mathematical formula gave the formula for the central binomial coefficients (§1.3). Replacing the generating function by $(1-2x)/(1-x)^{n+2}$, in order to remove the final division by $n+1$, gave the formula for the Catalan numbers, which is now listed in A000108.
+
+### 1.1 Arithmetic terms
+Can a sequence be written with a **fixed number** of the operations $+$, $-$, $\times$, $/$ (rounded down), exponentiation and $\bmod$, with no factorials, no summation signs and no recurrences? Such an expression is called an *arithmetic term*.
+
+- Mazzanti (2002) showed that every Kalmár elementary function (a very wide class of functions of at most iterated-exponential growth) can be written as an arithmetic term. More precisely, according to Prunescu, Sauras-Altuzarra and Shunia (2025), he showed that addition, truncated subtraction, multiplication, integer division and exponentiation suffice (no remainder is needed).
+- More recently, Prunescu and Sauras-Altuzarra (2024) gave an arithmetic term for the factorial, and Prunescu, Sauras-Altuzarra and Shunia (2025) showed that addition, remainder and $2^x$ suffice. Shunia (2024) derives formulas for sequences satisfying linear recurrences by Kronecker substitution; his Theorem 5.1 is an arithmetic term for the central binomial coefficients, $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ for $n \ge 1$, obtained by a computation in a quotient of a polynomial ring. It is a different formula from the one in §1.3. Shunia and Sauras-Altuzarra (arXiv:2312.00301) give arithmetic terms for sums of binomial coefficients and related quantities, starting from a theorem of the form "the coefficients of a **polynomial** can be read off as the digits of its value at a large enough base".
+- These works are mostly about polynomials (digits produced by multiplication). As of 8 December 2026, I did not find, in the literature I searched or in the OEIS, the formulas for the Catalan numbers or the central binomial coefficients obtained by **dividing** by $(B-1)^m$ and expanding a power series (I may have missed something). The closest relative I know of is a formula in the paper of Shunia and Sauras-Altuzarra that obtains partial sums of binomial coefficients by dividing by $2^n - 1$.
+
+The usual closed form $\binom{2n}{n}/(n+1)$ uses a binomial coefficient (that is, factorials), so it is not an arithmetic term **as written**. (Binomial coefficients themselves can be written as arithmetic terms, so it was already known that the Catalan numbers have one.)
+
+The formula above uses a ceiling, which is not in the list of operations. But for positive integers $P$, $Q$ we have $\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$, so it can be rewritten with a rounded-down division. With $P = 4^{(n+1)(2n+1)}(4^{n+1}-2)$ and $Q = (4^{n+1}-1)^{n+2}$,
+
+```math
+C_n = \left\lfloor \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}} \right\rfloor \bmod 4^{n+1}
+```
+
+which uses only the listed operations. Every subtraction has a positive result, so truncated subtraction on the natural numbers causes no problem (checked numerically for $0 \le n < 80$). The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
+
+### 1.2 Starting point: binomial coefficients as digits
+The prototype of this kind of formula is the identity
+
+```math
+\binom{n}{k} = \left\lfloor \frac{(B+1)^n}{B^k} \right\rfloor \bmod B \qquad (B > 2^n) .
+```
+
+Since $(B+1)^n = \sum_k \binom{n}{k} B^k$ and every coefficient is smaller than $B$, the base-$B$ digits of $(B+1)^n$ are exactly the binomial coefficients. Dividing by $B^k$, rounding down and reducing mod $B$ extracts the $k$-th digit.
+
+Identities of this kind are said to go back to Julia Robinson's 1952 paper "Existential definability in arithmetic" (according to Shunia and Sauras-Altuzarra), and they later became one of the ingredients in the solution of Hilbert's tenth problem (the MRDP theorem), where one needs to know that binomial coefficients are Diophantine.
+
+### 1.3 From the central binomial coefficients (A000984) to the Catalan numbers
+Applying the same idea to a **power series** instead of a **polynomial** gives a formula for the central binomial coefficients:
+
+```math
+\frac{1}{(1-x)^{n+1}} = \sum_{k\ge 0} \binom{n+k}{k} x^k
+\quad\Longrightarrow\quad
+\binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{(4^{n+1}-1)^{n+1}} \right\rfloor \bmod 4^{n+1}
+```
+
+(The central binomial coefficients are OEIS A000984. The formula is proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod`.)
+
+A Catalan number is $\binom{2n}{n}$ minus a correction, so we put the same correction into the generating function. This gives $(1-2x)/(1-x)^{n+2}$, and the Catalan formula is this generating function read in the same way. Because of the correction, some coefficients become negative, and the floor turns into a ceiling (§2.4).
+
+---
+
+## 2. The theory behind it
+
+### 2.1 Generating functions and coefficient extraction
+A generating function packs a sequence $a_0, a_1, \dots$ into a single function $f(x) = \sum a_k x^k$. If we can evaluate $f$ as a *number* and still recover $a_k$ from that number, the sequence is given by a single expression.
+
+### 2.2 Ballot numbers and the reflection principle
+Writing $1-2x = (1-x) - x$,
+
+```math
+\frac{1-2x}{(1-x)^{n+2}} = \frac{1}{(1-x)^{n+1}} - \frac{x}{(1-x)^{n+2}} ,
+```
+
+so the coefficient of $x^k$ is
+
+```math
+T(n,k) = \binom{n+k}{k} - \binom{n+k}{k-1} = \binom{n+k}{k}\frac{n+1-k}{n+1} .
+```
+
+For $k \le n$ these are the ballot numbers (A009766, Catalan's triangle): the number of lattice paths with $n$ steps up and $k$ steps right that do not cross the diagonal. The difference is exactly André's **reflection principle**: count the paths that cross the diagonal by reflecting them, and subtract.
+
+For $k = n$ we get $T(n,n) = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classical derivation of the Catalan numbers.
+
+### 2.3 Kronecker substitution: put $x = 1/B$ and read digits
+Substituting $x = 1/B$ in a power series and multiplying by $B^{m}$ gives
+
+```math
+B^{m} f(1/B) = \sum_k a_k B^{m-k} .
+```
+
+If $0 \le a_k < B$, this is a base-$B$ expansion, and each digit is a coefficient. Substituting a large number for the variable so that the coefficients line up as digits is called **Kronecker substitution**.
+
+A power series has infinitely many terms, so two things are needed.
+
+1. **No carries**: the coefficients we want must lie in $[0, B)$.
+2. **The tail does not disturb the digits**: the sum of the terms after the "decimal point" must be small enough not to change the integer part.
+
+### 2.4 Floor or ceiling: decided by the sign of the tail
+Let $T$ be the sum of the tail and $N$ the integer we want; the value is $N + T$.
+
+- If $0 \le T < 1$, then $\lfloor N+T \rfloor = N$: use **floor** (the formula for the central binomial coefficients; all coefficients are positive).
+- If $-1 < T \le 0$, then $\lceil N+T \rceil = N$: use **ceiling** (the Catalan formula; the coefficients with $k \ge n+2$ are negative).
+
+The proof shows $-C_{n+1}/(B(B-4)) \le T \le 0$. Only $-1 < T \le 0$ is needed. For $B = 4^{n+1}$ the lower bound is at least $-1/(B-4)$, which is tiny.
+
+### 2.5 The choice of the base $B = 4^{n+1}$
+The base has two jobs.
+
+- **The last digit fits**: $C_n \le \binom{2n}{n} \le 4^n < B$.
+- **The tail is small**: the first negative coefficient is $-C_{n+1}$ and the following ones grow by a factor of at most $4$, so a geometric series keeps the tail above $-C_{n+1}/(B(B-4))$, which is tiny for this base.
+
+Smaller bases also work.
+
+| Base | Result |
+| --- | --- |
+| $2^{2n-1}$ | fails for $n = 1$, where the base is $2$; holds for all $n \ge 2$ |
+| $2^{2n} = 4^n$ | holds for all $n \ge 1$ (proved: §2.6 and Lean `catalan_eq_ceil_mod_four_pow`) |
+| $4^{n+1}$ (the formula in A000108) | holds for all $n \ge 0$ (proved in Lean) |
+| any integer $B \ge 3$ | holds exactly when $B > C_n$, except for $(n, B) = (2, 3)$ (§2.6) |
+
+The base $4^{n+1}$ was chosen because it includes $n = 0$ and makes the tail estimate short.
+
+### 2.6 Which bases work
+
+The two jobs of the base turn out to be one. For an integer $B \ge 3$, apart from the single case $(n, B) = (2, 3)$,
+
+```math
+C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\Longleftrightarrow\qquad C_n < B .
+```
+
+So the smallest base is $C_n + 1$ for $n \ge 3$ (and $3, 3, 4$ for $n = 0, 1, 2$).
+
+**Why.** A remainder mod $B$ is smaller than $B$, so $C_n < B$ is necessary. Conversely, the tail satisfies
+
+```math
+0 \;\ge\; T \;\ge\; -\frac{C_{n+1}}{B(B-4)} ,
+```
+
+because its first coefficient is exactly $-C_{n+1}$ and consecutive coefficients grow by a factor of at most $4$. If $C_n < B$ and $B \ge 8$, then $C_{n+1} \le 4C_n \le 4(B-1) < B(B-4)$, so $T > -1$ and the ceiling removes the tail. The bases $3 \le B \le 7$ force $n \le 3$ and are checked one by one; the only failure is $(2, 3)$, where $T = -1.8125$. The full proof is in [proof.md](proof.md), Sections 3–5.
+
+**What this means.** The smallest base $C_n + 1$ is of no use for computing $C_n$, since it presupposes $C_n$. The point is that a base $b(n) \ge 3$ given by an expression in $n$ can be used exactly when $b(n) > C_n$. This explains the table of §2.5: $4^{n+1}$ and $4^n$ (for $n \ge 1$) are larger than $C_n$, and $2^{2n-1}$ fails only at $n = 1$, where it equals $2$ (for $B = 2$ the value inside the ceiling is $0$).
+
+Note that the last digit $d_n = C_n$ is the largest one: $0 \le d_0 \le d_1 \le \dots \le d_n$. So as soon as the last digit fits, all the digits fit, and the whole row of Catalan's triangle can be read off for every base for which the formula holds (Proposition 6 in [proof.md](proof.md); `ceil_digit` in Lean).
+
+**The Lean proof.** [CatalanDigit.lean](../lean/CatalanDigit.lean) proves the series argument once, for a base $b \ge 5$ with $C_{n+1} < b(b-4)$ and $C_n < b$ (`catalan_eq_ceil_mod_of_lt`), and then the equivalence above (`catalan_eq_ceil_mod_iff`). The formula in A000108 (`catalan_eq_ceil_mod`) and the base $4^n$ (`catalan_eq_ceil_mod_four_pow`) are special cases.
+
+For the formula for the central binomial coefficients the situation is similar: for an integer $B \ge 2$, the formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, with no exception (proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod_iff`). Here the threshold is not $\binom{2n}{n}$ itself but the first coefficient of the tail, because the tail is positive and of the size of that coefficient divided by $B$.
+
+---
+
+## 3. Applications of the method
+
+### 3.1 Arithmetic terms for other sequences
+The recipe "write a generating function → substitute $x = 1/B$ → extract a digit" works almost unchanged whenever the generating function is rational or of the form $(1-x)^{-m}$.
+
+- **Binomial coefficients**: the identity in §1.2.
+- **Central binomial coefficients**: the formula in §1.3 (A000984).
+- **Fibonacci numbers**: from $x/(1-x-x^2)$,
+
+  ```math
+  F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod 2^{n+1}
+  ```
+
+  (checked numerically for $0 \le n < 150$). In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
+
+### 3.2 A whole row of the triangle from one division
+Written in base $B$, the ceiling has not only $C_n$ as its last digit: **all** its digits are the ballot numbers $T(n,0), \dots, T(n,n)$. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
+
+### 3.3 Computer algebra: polynomial multiplication via integer multiplication
+Kronecker substitution is used in practice. Polynomials are converted to integers by evaluating them at a large base, multiplied with a fast big-integer multiplication (such as GMP's), and the digits of the product are read back as coefficients. Computer algebra libraries such as FLINT have polynomial multiplication routines of this kind (see also Harvey 2009).
+
+### 3.4 Computability: Diophantine equations
+As mentioned in §1.2, reading binomial coefficients as digits is one of the ingredients of the negative solution of Hilbert's tenth problem (the MRDP theorem). Expressing "this quantity appears as a particular digit of a large number" by equations lets one describe quantities such as binomial coefficients and factorials by exponential Diophantine equations.
+
+### 3.5 Formal proof: a template for formulas of the same type
+The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following steps, which can be reused for formulas like those in §3.1.
+
+1. Write the coefficients in closed form, and prove lemmas about their range and about the sign and size of the tail.
+2. Express the value as a series using Mathlib's negative binomial series (`hasSum_choose_mul_geometric_of_norm_lt_one`).
+3. Split the series into a finite head $N$ and a tail $T$ (`hasSum_nat_add_iff'`).
+4. Bound the tail by a geometric series (`hasSum_le`).
+5. Conclude $\lceil N+T \rceil = N$ with `Int.ceil_eq_iff` (or its floor counterpart), and extract the digit with $\bmod$.
+
+---
+
+## 4. Limits and caveats
+
+- **It is not an efficient way to compute**: the numbers in the formula have about $4n^2$ bits ($4^{(n+1)(2n+1)}$), while $C_n$ itself has about $2n$ bits. To compute Catalan numbers, $\binom{2n}{n}/(n+1)$ or a recurrence is far faster. The value of the formula is its **form** (a fixed number of basic operations), not its speed.
+- **The ceiling of a real number**: the formula contains a real division, but it can be evaluated exactly with integer division (the denominator is a positive integer, so $\lceil a/b \rceil = -\lfloor -a/b \rfloor$). Floating-point arithmetic does not have enough digits and gives wrong results.
+
+---
+
+## 5. Summary
+
+| Aspect | Content |
+| --- | --- |
+| Combinatorics | The Catalan number is the ballot number $T(n,n)$; by reflection, $\binom{2n}{n} - \binom{2n}{n+1}$ |
+| Generating function | Row $n$ of the ballot numbers is given by the coefficients of $(1-2x)/(1-x)^{n+2}$ |
+| Digit extraction | Kronecker substitution $x = 1/B$, $B = 4^{n+1}$ |
+| The tail | The tail lies in $(-1, 0]$, hence the ceiling |
+| Context | Representation of sequences by arithmetic terms (Mazzanti; Prunescu, Sauras-Altuzarra, Shunia) |
+| Applications | Arithmetic terms for other sequences, whole rows of the triangle, computer algebra, the MRDP theorem, a template for formal proofs |
+
+---
+
+## 6. References
+
+- OEIS: [A000108](https://oeis.org/A000108) (Catalan numbers), [A000984](https://oeis.org/A000984) (central binomial coefficients), [A009766](https://oeis.org/A009766) (ballot numbers / Catalan's triangle).
+- D. André, "Solution directe du problème résolu par M. Bertrand", *C. R. Acad. Sci. Paris* 105 (1887), 436–437. (Reflection principle.)
+- L. Kronecker, "Grundzüge einer arithmetischen Theorie der algebraischen Grössen", *J. reine angew. Math.* 92 (1882), 1–122. (Usually cited as the origin of the name "Kronecker substitution".)
+- J. Robinson, "Existential definability in arithmetic", *Trans. Amer. Math. Soc.* 72 (1952), 437–449.
+- M. Davis, H. Putnam, J. Robinson, "The decision problem for exponential Diophantine equations", *Ann. of Math.* (2) 74 (1961), 425–436.
+- Yu. V. Matiyasevich, "The Diophantineness of enumerable sets" (Russian), *Dokl. Akad. Nauk SSSR* 191 (1970), 279–282.
+- S. Mazzanti, "Plain bases for classes of primitive recursive functions", *Math. Log. Q.* 48 (2002), 93–104.
+- D. Harvey, "Faster polynomial multiplication via multipoint Kronecker substitution", *J. Symbolic Comput.* 44 (2009), 1502–1510. [arXiv:0712.4046](https://arxiv.org/abs/0712.4046)
+- J. M. Shunia, "Polynomial quotient rings and Kronecker substitution for deriving combinatorial identities", [arXiv:2404.00332](https://arxiv.org/abs/2404.00332) (2024).
+- J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (2023).
+- M. Prunescu, L. Sauras-Altuzarra, "An arithmetic term for the factorial function", *Examples and Counterexamples* 5 (2024), 100136.
+- M. Prunescu, L. Sauras-Altuzarra, J. M. Shunia, "A minimal substitution basis for the Kalmár elementary functions", [arXiv:2505.23787](https://arxiv.org/abs/2505.23787) (2025).
+
+The bibliographic data was checked in December 2026 (Crossref, arXiv and Math-Net.Ru; for André only secondary sources). I have not read the older sources (André, Kronecker, Robinson, Matiyasevich, Mazzanti) directly; what is said about their content relies on secondary sources.

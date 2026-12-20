@@ -1,0 +1,757 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{alltt}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=3em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+
+% Link to a declaration in the Lean source.  The line anchors are kept up to
+% date by tools/update_lean_links.py.  \repotag is the git tag the links are
+% pinned to; keep it in step with REPO_TAG in tools/build_pdf.mjs.
+\newcommand{\repotag}{v1.0.0}
+\newcommand{\leanurl}{https://github.com/cia-rana/catalan-digit/blob/\repotag/lean/CatalanDigit.lean}
+\newcommand{\lean}[2]{\href{\leanurl\#\detokenize{#2}}{\texttt{\detokenize{#1}}}}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{#1}}
+
+\begin{document}
+
+\title{The Catalan numbers as a single base-$B$ digit}
+\author{Koya Iwamura}
+\date{December 2026}
+\subjclass[2020]{Primary 11B65; Secondary 05A10, 05A15, 11A63, 68V20}
+\keywords{Catalan numbers, central binomial coefficients, ballot numbers, Kronecker substitution, arithmetic terms, formalization, Lean}
+
+\begin{abstract}
+We prove that the $n$-th Catalan number is the last base-$4^{n+1}$ digit of an
+explicit integer:
+\[
+  C_n = \left\lceil \frac{4^{(n+1)(2n+1)}\bigl(4^{n+1}-2\bigr)}{\bigl(4^{n+1}-1\bigr)^{n+2}} \right\rceil \bmod 4^{n+1}
+  \qquad (n \ge 0).
+\]
+We determine exactly which bases can replace $4^{n+1}$, and obtain a formula
+of the same kind for the central binomial coefficients.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $C_n = \frac{1}{n+1}\binom{2n}{n}$ denote the $n$-th Catalan number
+(sequence \oeis{A000108} in the OEIS~\cite{oeis}). This note gives a formula
+for $C_n$ that uses a fixed number of elementary operations and no factorial,
+sum or recurrence. Throughout, $n$ and $B$ are integers, and
+$\binom{a}{b} = 0$ when $b < 0$.
+
+\subsection*{The formula}
+
+\begin{theorem}\label{thm:main}
+For every integer $n \ge 0$,
+\[
+  C_n = \left\lceil \frac{4^{(n+1)(2n+1)}\bigl(4^{n+1}-2\bigr)}{\bigl(4^{n+1}-1\bigr)^{n+2}} \right\rceil \bmod 4^{n+1} .
+\]
+\end{theorem}
+
+\begin{example}
+For $n = 3$ the base is $B = 4^4 = 256$, the value inside the ceiling is
+$16975108.9997\ldots$, and
+\[
+  16975109 = 1\cdot 256^3 + 3\cdot 256^2 + 5\cdot 256 + 5 ,
+\]
+so the remainder mod $256$ is $5 = C_3$. The digits $1, 3, 5, 5$ are row $3$
+of Catalan's triangle (\oeis{A009766}). This is a general fact
+(Proposition~\ref{prop:digits}).
+\end{example}
+
+\subsection*{The idea}
+The number inside the ceiling is a value of a power series. The coefficients
+of
+\[
+  \frac{1-2x}{(1-x)^{n+2}} = \sum_{k=0}^{\infty} d_k x^k
+  \qquad\text{are}\qquad
+  d_k = \binom{n+k}{k} - \binom{n+k}{k-1} .
+\]
+For $k \le n$ these are the ballot numbers, and $d_n = C_n$; the difference of
+two binomial coefficients is Andr\'e's reflection principle~\cite{andre}.
+Substituting $x = 1/B$ and multiplying by $B^n$ gives
+\[
+  \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} = \sum_{k=0}^{\infty} d_k B^{n-k} .
+\]
+The terms with $k \le n$ form an integer whose last base-$B$ digit is $C_n$,
+provided that $C_n < B$. The coefficient $d_{n+1}$ is zero, and the remaining
+coefficients are negative: the first of them is $-C_{n+1}$, and they grow by a
+factor of at most $4$. So the terms with $k > n$ add up to a number in
+$(-1, 0]$ as soon as $B$ is large enough, and taking the ceiling removes them.
+For $B = 4^{n+1}$ this is Theorem~\ref{thm:main}.
+
+\subsection*{Other bases}
+The base $4^{n+1}$ has the advantage of being given by a simple expression in
+$n$, but it is not special. The next theorem says exactly which bases can be
+used.
+
+\begin{theorem}\label{thm:base}
+Let $n \ge 0$ and let $B \ge 3$ be an integer, with $(n, B) \ne (2, 3)$. Then
+\[
+  C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B
+  \qquad\text{if and only if}\qquad C_n < B .
+\]
+For $(n, B) = (2, 3)$ the formula fails, although $C_2 = 2 < 3$.
+\end{theorem}
+
+Since a remainder mod $B$ is smaller than $B$, the condition $C_n < B$ is
+clearly necessary; the content of the theorem is that it is sufficient. In
+particular the smallest base is $C_n + 1$ for $n \ge 3$, and it is $3$, $3$,
+$4$ for $n = 0, 1, 2$. Theorem~\ref{thm:main} is the case $B = 4^{n+1}$.
+Another case is the following.
+
+\begin{corollary}\label{cor:fourpow}
+For every integer $n \ge 1$,
+\[
+  C_n = \left\lceil \frac{4^{n(2n+1)}\bigl(4^{n}-2\bigr)}{\bigl(4^{n}-1\bigr)^{n+2}} \right\rceil \bmod 4^{n} .
+\]
+\end{corollary}
+
+\subsection*{The central binomial coefficients}
+The method is not limited to the Catalan numbers. Applied to the series
+$(1-x)^{-(n+1)}$, whose coefficients are all positive, it gives a formula for
+the central binomial coefficients (sequence \oeis{A000984}), with a floor in
+place of the ceiling. Here too the admissible bases can be described exactly.
+
+\begin{theorem}\label{thm:central}
+Let $n \ge 0$ and let $B \ge 2$ be an integer. Then
+\[
+  \binom{2n}{n} = \left\lfloor \frac{B^{2n+1}}{(B-1)^{n+1}} \right\rfloor \bmod B
+  \qquad\text{if and only if}\qquad B \ge \binom{2n+1}{n} + 2 .
+\]
+In particular, for every $n \ge 0$,
+\[
+  \binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{(4^{n+1}-1)^{n+1}} \right\rfloor \bmod 4^{n+1} .
+\]
+\end{theorem}
+
+Unlike in Theorem~\ref{thm:base}, there is no exceptional case, and the
+threshold is not the number $\binom{2n}{n}$ itself but the first coefficient
+of the tail of the series. In both cases, whenever the formula holds, all the
+base-$B$ digits of the integer can be read off
+(Propositions~\ref{prop:digits} and~\ref{prop:cdigits}).
+
+\subsection*{Context}
+Substituting a large number for the variable so that coefficients appear as
+digits is known as Kronecker substitution~\cite{kronecker}. Its best-known
+instance in this setting is the identity
+\[
+  \binom{n}{k} = \left\lfloor \frac{(B+1)^n}{B^k} \right\rfloor \bmod B
+  \qquad (B > 2^n),
+\]
+which reads binomial coefficients off the digits of $(B+1)^n$; identities of
+this kind are attributed to Robinson~\cite{robinson} in~\cite{shunia-sauras}
+and play a role in the solution of Hilbert's tenth
+problem~\cite{dpr,matiyasevich}.
+
+Expressions built from a fixed number of additions, subtractions,
+multiplications, integer divisions, exponentiations and remainders are called
+\emph{arithmetic terms}. Mazzanti~\cite{mazzanti} showed that every Kalm\'ar
+elementary function can be written as such an expression, even without
+remainders (see~\cite{pss}), and there has been recent work on explicit arithmetic terms for the factorial, for sums
+of binomial coefficients and for C-recursive
+sequences~\cite{prunescu-sauras,shunia,shunia-sauras}. The formula of
+Theorem~\ref{thm:main} is itself an arithmetic term once the ceiling is
+rewritten (Section~\ref{sec:remarks}).
+
+For the central binomial coefficients, Shunia~\cite[Theorem~5.1]{shunia}
+gives the arithmetic term
+\[
+  \binom{2n}{n} = \Bigl( (4^n+1)^{2n} \bmod \bigl(4^{n(n+1)}+1\bigr) \Bigr) \bmod (4^n-1)
+  \qquad (n \ge 1),
+\]
+obtained by a computation in a quotient of a polynomial ring. The formula of
+Theorem~\ref{thm:central} is of a different kind. The works cited above
+evaluate \emph{polynomials}; here a \emph{power series} is evaluated instead:
+one divides by a power of $B - 1$ and has to control an infinite tail. I am
+not aware of an earlier appearance of the formulas of this note, but I have
+not made an exhaustive search.
+
+\subsection*{Formalization}
+Theorems~\ref{thm:main}, \ref{thm:base} and~\ref{thm:central},
+Corollary~\ref{cor:fourpow} and Propositions~\ref{prop:digits}
+and~\ref{prop:cdigits} are formalized
+in Lean~4~\cite{lean4} with Mathlib~\cite{mathlib}.
+Section~\ref{sec:formalization} lists the Lean declaration that corresponds
+to each statement of this note.
+
+\subsection*{Organization}
+Section~\ref{sec:coeff} collects the facts about the coefficients $d_k$ and
+about the Catalan numbers. Section~\ref{sec:series} writes the value inside
+the ceiling as an integer plus a tail, and Section~\ref{sec:tail} bounds the
+tail. Section~\ref{sec:proofs} proves Theorems~\ref{thm:main}
+and~\ref{thm:base} and Corollary~\ref{cor:fourpow}.
+Section~\ref{sec:digits} shows that all the digits can be read off, and
+Section~\ref{sec:central} proves Theorem~\ref{thm:central} and the
+corresponding statement about the digits.
+Sections~\ref{sec:remarks} and~\ref{sec:formalization} contain remarks and
+the description of the formalization.
+
+\section{The coefficients}\label{sec:coeff}
+
+Fix $n \ge 0$ and define
+\[
+  c_m = \binom{m+n+1}{n+1},\qquad d_0 = c_0 = 1,\qquad
+  d_{m+1} = c_{m+1} - 2c_m \quad (m \ge 0).
+\]
+Thus $c_m$ is the coefficient of $x^m$ in $(1-x)^{-(n+2)}$, and $d_m$ is the
+coefficient of $x^m$ in $(1-2x)(1-x)^{-(n+2)}$.
+
+\begin{example}
+For $n = 3$,
+\begin{align*}
+  (c_0, c_1, c_2, \dots) &= (1, 5, 15, 35, 70, 126, 210, \dots), \\
+  (d_0, d_1, d_2, \dots) &= (1, 3, 5, 5, 0, -14, -42, \dots).
+\end{align*}
+Here $d_3 = 5 = C_3$, $d_4 = 0$ and $d_5 = -14 = -C_4$.
+\end{example}
+
+The lemmas of this section state what the example shows. Lemmas
+\ref{lem:dsucc}--\ref{lem:catalan} describe the coefficients up to $d_{n+1}$,
+Lemmas \ref{lem:nonpos} and~\ref{lem:lower} bound the coefficients after
+$d_{n+1}$, and Lemmas \ref{lem:size} and~\ref{lem:consecutive} are two facts
+about the Catalan numbers.
+
+\begin{lemma}\label{lem:dsucc}
+For every $m \ge 0$,
+\[
+  d_{m+1} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Pascal's rule, $c_{m+1} = \binom{m+n+1}{n} + \binom{m+n+1}{n+1}$, and
+$c_m = \binom{m+n+1}{n+1}$.
+\end{proof}
+
+By the symmetry of the binomial coefficients, Lemma~\ref{lem:dsucc} says that
+\begin{equation}\label{eq:ballot}
+  d_k = \binom{n+k}{k} - \binom{n+k}{k-1} \qquad (k \ge 0),
+\end{equation}
+which for $k = 0$ is $d_0 = 1$.
+
+\begin{lemma}\label{lem:zero}
+$d_{n+1} = 0$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:dsucc} with $m = n$ and the symmetry
+$\binom{2n+1}{n} = \binom{2n+1}{n+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:catalan}
+$d_n = C_n$.
+\end{lemma}
+
+\begin{proof}
+For $n = 0$, $d_0 = 1 = C_0$. For $n \ge 1$, Lemma~\ref{lem:dsucc} with
+$m = n - 1$ gives $d_n = \binom{2n}{n} - \binom{2n}{n+1}$. Since
+$(n+1)\binom{2n}{n+1} = n\binom{2n}{n}$, we get $(n+1)\, d_n = \binom{2n}{n}$.
+\end{proof}
+
+\begin{lemma}\label{lem:nonpos}
+For every $j \ge 0$, $d_{j+n+2} \le 0$.
+\end{lemma}
+
+\begin{proof}
+Put $M = j + 2n + 2$. By Lemma~\ref{lem:dsucc} with $m = j + n + 1$,
+$d_{j+n+2} = \binom{M}{n} - \binom{M}{n+1}$. From
+$(n+1)\binom{M}{n+1} = (M-n)\binom{M}{n}$ and $M - n \ge n + 1$ we get
+$\binom{M}{n} \le \binom{M}{n+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+For every $j \ge 0$, $d_{j+n+2} \ge -4^{j}\, C_{n+1}$, with equality for
+$j = 0$.
+\end{lemma}
+
+\begin{proof}
+Put $e_j = -d_{j+n+2}$ and $A_j = \binom{j+2n+2}{n+1}$. As in the previous
+proof, with $M = j + 2n + 2$ we have
+$e_j = \binom{M}{n+1} - \binom{M}{n}$ and
+$(j+n+2)\binom{M}{n} = (n+1)\binom{M}{n+1}$, so
+\begin{equation}\label{eq:closed}
+  (j+n+2)\, e_j = (j+1)\, A_j .
+\end{equation}
+For $j = 0$ this reads $(n+2)\, e_0 = \binom{2n+2}{n+1} = (n+2)\, C_{n+1}$,
+so $e_0 = C_{n+1}$.
+
+Next, $(j+n+2)\, A_{j+1} = (j+2n+3)\, A_j$. Combining this
+with~\eqref{eq:closed} for $j$ and for $j+1$,
+\begin{align*}
+  (j+n+2)(j+n+3)\, e_{j+1} &= (j+2)(j+2n+3)\, A_j \\
+  &\le 4(j+1)(j+n+3)\, A_j \\
+  &= 4\,(j+n+2)(j+n+3)\, e_j ,
+\end{align*}
+because $j+2 \le 2(j+1)$ and $j+2n+3 \le 2(j+n+3)$. Hence
+$e_{j+1} \le 4 e_j$, and $e_j \le 4^j e_0 = 4^j C_{n+1}$ by induction.
+\end{proof}
+
+\begin{lemma}\label{lem:size}
+$(n+1)\, C_n = \binom{2n}{n} \le 4^n$.
+\end{lemma}
+
+\begin{proof}
+The equality is the definition of $C_n$, and $\binom{2n}{n}$ is one of the
+terms of $\sum_{j=0}^{2n} \binom{2n}{j} = 4^n$.
+\end{proof}
+
+\begin{lemma}\label{lem:consecutive}
+$(n+2)\, C_{n+1} = 2(2n+1)\, C_n$. In particular
+$C_n \le C_{n+1} \le 4\, C_n$.
+\end{lemma}
+
+\begin{proof}
+The equality follows from $(n+1)\, C_n = \binom{2n}{n}$ and
+$(n+1)\binom{2n+2}{n+1} = 2(2n+1)\binom{2n}{n}$, and the inequalities from
+$n+2 \le 2(2n+1) \le 4(n+2)$.
+\end{proof}
+
+\section{The series expansion}\label{sec:series}
+
+For $0 \le r < 1$ the negative binomial series gives
+\[
+  \sum_{m=0}^{\infty} c_m r^m = \frac{1}{(1-r)^{n+2}}, \qquad\text{hence}\qquad
+  \sum_{m=0}^{\infty} d_m r^m = \frac{1-2r}{(1-r)^{n+2}} .
+\]
+In this section and the next, $B \ge 5$ is an integer and $r = 1/B$. (The
+series converge for every $B \ge 2$; the assumption $B \ge 5$ is needed in
+Lemma~\ref{lem:tail}, where a geometric series with ratio $4/B$ appears.) Put
+\[
+  V = \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} = B^{n}\cdot\frac{1-2r}{(1-r)^{n+2}}
+    = \sum_{k=0}^{\infty} d_k B^{n-k} .
+\]
+This is the value inside the ceiling. By Lemma~\ref{lem:zero} the term
+$k = n+1$ vanishes, so
+\begin{equation}\label{eq:split}
+  V = N + T, \qquad N = \sum_{k=0}^{n} d_k B^{n-k}, \qquad
+  T = \sum_{j=0}^{\infty} d_{j+n+2}\, r^{j+2} .
+\end{equation}
+Here $N$ is an integer, and $T$ is called the \emph{tail}.
+
+\section{The tail}\label{sec:tail}
+
+\begin{lemma}\label{lem:tail}
+For every integer $B \ge 5$,
+\[
+  -\frac{C_{n+1}}{B(B-4)} \le T \le 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:nonpos}. For the lower bound, put
+$K = C_{n+1}\, r^2$. Lemma~\ref{lem:lower} gives
+\[
+  d_{j+n+2}\, r^{j+2} \ge -4^{j}\, C_{n+1}\, r^{j+2} = -K (4r)^{j} ,
+\]
+and $\sum_{j \ge 0} (4r)^j = 1/(1-4r)$ because $0 \le 4r < 1$. Finally
+$K/(1-4r) = C_{n+1}/(B(B-4))$.
+\end{proof}
+
+\begin{proposition}\label{prop:tail}
+Let $n \ge 0$ and let $B \ge 5$ be an integer with $C_{n+1} < B(B-4)$ and
+$C_n < B$. Then
+\[
+  C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:tail} and the assumption $C_{n+1} < B(B-4)$, we have
+$-1 < T \le 0$. Since $V = N + T$ with $N$ an integer,
+\begin{equation}\label{eq:ceil}
+  \lceil V \rceil = N .
+\end{equation}
+Separating the last term of $N$ in~\eqref{eq:split},
+\[
+  N = B\cdot\sum_{k=0}^{n-1} d_k B^{n-1-k} + d_n ,
+\]
+so $N \equiv d_n \pmod B$. By Lemma~\ref{lem:catalan}, $d_n = C_n$, and
+$0 \le C_n < B$ by assumption. Hence $\lceil V \rceil \bmod B = C_n$.
+\end{proof}
+
+Two points of this proof are used again below. First, \eqref{eq:ceil} needs
+only $B \ge 5$ and $C_{n+1} < B(B-4)$. Second, the last step uses only the
+shape $N = B\cdot(\text{integer}) + d_n$; it does not use that the
+coefficients $d_0, \dots, d_{n-1}$ are smaller than $B$, although this is
+true (Proposition~\ref{prop:digits}).
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:base}]
+\emph{Necessity.} If the formula holds, then $C_n$ is a remainder mod $B$, so
+$C_n < B$.
+
+\emph{Sufficiency for $B \ge 8$.} Assume $C_n < B$. By
+Lemma~\ref{lem:consecutive},
+\[
+  C_{n+1} \le 4\, C_n \le 4(B-1) < B(B-4) ,
+\]
+where the last inequality is $B^2 - 8B + 4 > 0$. So
+Proposition~\ref{prop:tail} applies.
+
+\emph{The bases $3 \le B \le 7$.} Assume $C_n < B \le 7$. Since $C_4 = 14$
+and the Catalan numbers do not decrease (Lemma~\ref{lem:consecutive}), we
+have $n \le 3$. This leaves $17$ pairs $(n, B)$, for which
+$\lceil V \rceil$ is computed directly:
+\begin{center}
+\small
+\begin{tabular}{cclll}
+\hline
+$n$ & $C_n$ & $B$ & $\lceil V \rceil$ & $\lceil V \rceil \bmod B$ \\
+\hline
+$0$ & $1$ & $3, 4, 5, 6, 7$ & $1, 1, 1, 1, 1$ & $1, 1, 1, 1, 1$ \\
+$1$ & $1$ & $3, 4, 5, 6, 7$ & $4, 5, 6, 7, 8$ & $1, 1, 1, 1, 1$ \\
+$2$ & $2$ & $3$ & $16$ & $1$ \quad (the formula fails) \\
+$2$ & $2$ & $4, 5, 6, 7$ & $26, 37, 50, 65$ & $2, 2, 2, 2$ \\
+$3$ & $5$ & $6, 7$ & $359, 530$ & $5, 5$ \\
+\hline
+\end{tabular}
+\end{center}
+The last column equals $C_n$ in every row except $(n, B) = (2, 3)$, where
+$V = 243/16$ and $\lceil V \rceil \bmod 3 = 1 \ne 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $B = 4^{n+1}$ in Theorem~\ref{thm:base}. Then $B \ge 4$, and
+$C_n \le 4^n < B$ by Lemma~\ref{lem:size}. Finally
+$4^{(n+1)(2n+1)} = B^{2n+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:fourpow}]
+Take $B = 4^n$ in Theorem~\ref{thm:base}; then $B \ge 4$ because $n \ge 1$.
+By Lemma~\ref{lem:size}, $2 C_n \le (n+1)\, C_n \le 4^n$, so $C_n < B$.
+Finally $4^{n(2n+1)} = B^{2n+1}$.
+\end{proof}
+
+\section{All the digits}\label{sec:digits}
+
+Whenever the formula holds, not only the last digit but every base-$B$ digit
+of the integer $\lceil V \rceil$ can be read off: the digits are row $n$ of
+Catalan's triangle.
+
+\begin{proposition}\label{prop:digits}
+Let $n \ge 0$ and let $B \ge 3$ be an integer with $C_n < B$ and
+$(n, B) \ne (2, 3)$. Then
+\[
+  \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil
+  = \sum_{k=0}^{n} d_k B^{n-k}, \qquad 0 \le d_k < B ,
+\]
+so that for $0 \le k \le n$ the digit of $B^{n-k}$ in the base-$B$ expansion
+of this integer is
+\[
+  d_k = \binom{n+k}{k} - \binom{n+k}{k-1} .
+\]
+In particular this holds for $B = 4^{n+1}$ and every $n \ge 0$.
+\end{proposition}
+
+The condition $C_n < B$ cannot be weakened, because $d_n = C_n$ has to be a
+digit. So, by Theorem~\ref{thm:base}, all the digits can be read off exactly
+when the formula for $C_n$ holds.
+
+\begin{proof}
+\emph{The digits are smaller than $B$.} We show
+\begin{equation}\label{eq:mono}
+  0 \le d_0 \le d_1 \le \dots \le d_n = C_n .
+\end{equation}
+In this step we write $d^{(n)}_k$ for $d_k$, to show the dependence on $n$.
+First, $d^{(n)}_k \ge 0$ for $0 \le k \le n$: this is clear for $k = 0$, and
+for $k = m+1 \le n$ Lemma~\ref{lem:dsucc} gives
+$d^{(n)}_{m+1} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$, where
+$(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ and $m+1 \le n+1$. Next,
+applying Pascal's rule to both terms of~\eqref{eq:ballot},
+\[
+  d^{(n)}_k = d^{(n)}_{k-1} + d^{(n-1)}_k \qquad (n \ge 1,\ k \ge 1).
+\]
+For $1 \le k \le n$ the last term is not negative: for $k \le n-1$ by what
+was just shown, and for $k = n$ because $d^{(n-1)}_n = 0$ by
+Lemma~\ref{lem:zero}. Hence $d^{(n)}_{k-1} \le d^{(n)}_k$, and
+$d^{(n)}_n = C_n$ by Lemma~\ref{lem:catalan}. This proves~\eqref{eq:mono},
+and $0 \le d_k \le C_n < B$.
+
+\emph{The ceiling is $N$ for $B \ge 8$.} By Lemma~\ref{lem:consecutive},
+$C_{n+1} \le 4\,C_n \le 4(B-1) < B(B-4)$, so $\lceil V \rceil = N$
+by~\eqref{eq:ceil}.
+
+\emph{The ceiling is $N$ for $3 \le B \le 7$.} As in the proof of
+Theorem~\ref{thm:base}, $n \le 3$. For $n = 0, 1, 2, 3$ the integer $N$ is
+\[
+  1, \qquad B + 1, \qquad B^2 + 2B + 2, \qquad B^3 + 3B^2 + 5B + 5 ,
+\]
+and this agrees with the value of $\lceil V \rceil$ in every row of the table
+in that proof except $(n, B) = (2, 3)$, where $N = 17$.
+
+Since $0 \le d_k < B$, the equality $\lceil V \rceil = \sum_{k=0}^{n} d_k
+B^{n-k}$ is the base-$B$ expansion of $\lceil V \rceil$, and $d_k$ is given
+by~\eqref{eq:ballot}.
+
+\emph{The base $4^{n+1}$.} Here $B \ge 4$, and $C_n \le 4^n < B$ by
+Lemma~\ref{lem:size}.
+\end{proof}
+
+\section{The central binomial coefficients}\label{sec:central}
+
+This section proves Theorem~\ref{thm:central}. The method is the same, applied
+to the series $(1-x)^{-(n+1)} = \sum_{k \ge 0} \binom{n+k}{k} x^k$. Its
+coefficients are all positive, so the tail is positive, and a floor is taken
+instead of a ceiling.
+
+\begin{proof}[Proof of Theorem~\ref{thm:central}]
+\emph{The tail.} Let $B \ge 3$ and put $r = 1/B$. As in
+Section~\ref{sec:series},
+\[
+  \frac{B^{2n+1}}{(B-1)^{n+1}} = \frac{B^n}{(1-r)^{n+1}}
+  = \sum_{k=0}^{\infty} \binom{n+k}{k} B^{n-k} = N' + T' ,
+\]
+where
+\[
+  N' = \sum_{k=0}^{n} \binom{n+k}{k} B^{n-k}, \qquad
+  T' = \sum_{j=0}^{\infty} a_j\, r^{j+1}, \qquad a_j = \binom{j+2n+1}{n} .
+\]
+The last term of $N'$ is $\binom{2n}{n}$ and the other terms are multiples of
+$B$, so $N' \equiv \binom{2n}{n} \pmod B$. The coefficients of the tail
+satisfy
+\[
+  (j+n+2)\, a_{j+1} = (j+2n+2)\, a_j < 2(j+n+2)\, a_j ,
+\]
+so $a_{j+1} < 2 a_j$, and $a_j \le 2^j a_0$ with strict inequality for
+$j \ge 1$. All the terms of $T'$ are positive; keeping the first two of them
+for the lower bound, and comparing with a geometric series of ratio
+$2r < 1$ for the upper bound,
+\begin{equation}\label{eq:central}
+  \frac{a_0}{B} + \frac{a_1}{B^2} \le T' < \frac{a_0\, r}{1-2r} = \frac{a_0}{B-2} .
+\end{equation}
+
+\emph{Sufficiency.} Let $B \ge a_0 + 2$; then $B \ge 3$.
+By~\eqref{eq:central}, $0 \le T' < 1$, so
+$\lfloor N' + T' \rfloor = N'$. Moreover
+$\binom{2n}{n} \le \binom{2n+1}{n} = a_0 < B$, so the remainder of $N'$ mod
+$B$ is $\binom{2n}{n}$.
+
+\emph{Necessity.} Let $2 \le B \le a_0 + 1$ and suppose that the formula
+holds. Then $\binom{2n}{n} < B$, because a remainder mod $B$ is smaller than
+$B$. There are three cases.
+\begin{itemize}
+\item $n = 0$. Then $a_0 = 1$, so $B = 2$; but
+  $\lfloor 2/1 \rfloor \bmod 2 = 0 \ne 1$.
+\item $n \ge 1$ and $B \le 3$. Then $2 \le \binom{2n}{n} < B$, so $B = 3$
+  and $\binom{2n}{n} = 2$, that is, $n = 1$; but
+  $\lfloor 27/4 \rfloor \bmod 3 = 0 \ne 2$.
+\item $n \ge 1$ and $B \ge 4$. Since $(n+2)\, a_1 = (2n+2)\, a_0$ and
+  $n \ge 1$, we have $a_1 \ge a_0 + 1 \ge B$. Together with $a_0 \ge B - 1$
+  this gives $a_0 B + a_1 \ge B^2$, and $T' \ge 1$ by~\eqref{eq:central}. On
+  the other hand $(n+1)\, a_0 = (2n+1)\binom{2n}{n}$ gives
+  $a_0 \le 2\binom{2n}{n} \le 2(B-1) \le B(B-2)$, so $T' < B$
+  by~\eqref{eq:central}. Thus $\lfloor N' + T' \rfloor = N' + t$ with
+  $1 \le t \le B-1$, which is not congruent to $\binom{2n}{n}$ mod $B$.
+\end{itemize}
+Each case contradicts the assumption.
+
+\emph{The base $4^{n+1}$.} The numbers
+$\binom{2n+1}{n} = \binom{2n+1}{n+1}$ are two terms of a sum equal to
+$2^{2n+1}$, so $a_0 \le 4^n$, and $4^n + 2 \le 4^{n+1}$.
+\end{proof}
+
+As for the Catalan numbers, whenever the formula holds, every base-$B$ digit
+of the integer can be read off: the digits are
+$\binom{n}{0}, \binom{n+1}{1}, \dots, \binom{2n}{n}$, a diagonal of Pascal's
+triangle.
+
+\begin{proposition}\label{prop:cdigits}
+Let $n \ge 0$ and let $B \ge \binom{2n+1}{n} + 2$ be an integer. Then
+\[
+  \left\lfloor \frac{B^{2n+1}}{(B-1)^{n+1}} \right\rfloor
+  = \sum_{k=0}^{n} \binom{n+k}{k} B^{n-k}, \qquad 0 \le \binom{n+k}{k} < B ,
+\]
+so that for $0 \le k \le n$ the digit of $B^{n-k}$ in the base-$B$ expansion
+of this integer is $\binom{n+k}{k}$. In particular this holds for
+$B = 4^{n+1}$ and every $n \ge 0$.
+\end{proposition}
+
+By Theorem~\ref{thm:central}, the condition on $B$ cannot be weakened.
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:central} (sufficiency),
+$\lfloor N' + T' \rfloor = N' = \sum_{k=0}^{n} \binom{n+k}{k} B^{n-k}$. For
+$0 \le k \le n$,
+\[
+  \binom{n+k}{k} = \binom{n+k}{n} \le \binom{2n}{n} \le a_0 < B ,
+\]
+so this is the base-$B$ expansion. The base $4^{n+1}$ satisfies the condition
+by the last step of the same proof.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection*{An arithmetic term}
+For positive integers $P$ and $Q$,
+$\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$. Theorem~\ref{thm:main} can
+therefore be written with integer division only:
+\[
+  C_n = \left\lfloor
+    \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}}
+  \right\rfloor \bmod 4^{n+1} .
+\]
+This is not an efficient way to compute $C_n$: the numbers involved have
+about $4n^2$ bits.
+
+\subsection*{The choice of the base}
+The smallest base $C_n + 1$ of Theorem~\ref{thm:base} is of no use for
+computing $C_n$, since it presupposes $C_n$. The point of the theorem is
+rather that a base $b(n) \ge 3$ given by an expression in $n$ can be used
+exactly when $b(n) > C_n$ (and $(n, b(n)) \ne (2, 3)$). For $B = 2$ the value
+inside the ceiling is $0$, and the formula fails for every $n$.
+
+\section{Formalization}\label{sec:formalization}
+
+The Lean~4 source (Lean 4.36.0, Mathlib v4.36.0) is the file
+\href{\leanurl}{\texttt{lean/CatalanDigit.lean}} of the repository
+\begin{center}
+\url{https://github.com/cia-rana/catalan-digit} \quad (tag \texttt{\repotag}).
+\end{center}
+The statements of Theorems~\ref{thm:main} and~\ref{thm:base} are
+\begin{alltt}\small
+theorem catalan_eq_ceil_mod (n : \(\mathbb{N}\)) :
+    (catalan n : \(\mathbb{Z}\)) =
+      \(\lceil\)(4 : \(\mathbb{R}\)) ^ ((n + 1) * (2 * n + 1)) * (4 ^ (n + 1) - 2)
+          / (4 ^ (n + 1) - 1) ^ (n + 2)\(\rceil\)
+        % 4 ^ (n + 1)
+
+theorem catalan_eq_ceil_mod_iff (n b : \(\mathbb{N}\)) (hb : 3 \(\le\) b)
+    (hne : \(\neg\)(n = 2 \(\land\) b = 3)) :
+    (catalan n : \(\mathbb{Z}\)) =
+        \(\lceil\)(b : \(\mathbb{R}\)) ^ (2 * n + 1) * (b - 2) / (b - 1) ^ (n + 2)\(\rceil\) % b
+      \(\leftrightarrow\) catalan n < b
+\end{alltt}
+where \texttt{catalan} is Mathlib's definition by the recurrence
+$C_{n+1} = \sum_{i=0}^{n} C_i C_{n-i}$. The ceiling is taken in $\mathbb{R}$
+and the remainder in $\mathbb{Z}$. The proofs contain no \texttt{sorry} and
+depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+The statements of this note correspond to the declarations in the table
+below. The names beginning with \texttt{h} are steps inside the proof of
+\texttt{ceil\_eq\_sum}, and $\binom{2n}{n}$ is called
+\texttt{Nat.centralBinom} in Mathlib. In the PDF each name links to the
+corresponding lines of the source.
+\begin{center}
+\small
+\begin{tabular}{lp{0.56\textwidth}}
+\hline
+Statement & Lean declaration \\
+\hline
+Definitions of $c_m$ and $d_m$ & \lean{c}{L43-L44}, \lean{d}{L46-L49} \\
+Lemma~\ref{lem:dsucc} & \lean{d_succ}{L51-L59} \\
+Lemma~\ref{lem:zero} & \lean{d_n_succ}{L61-L64} \\
+Lemma~\ref{lem:catalan} & \lean{d_n_eq_catalan}{L145-L162} \\
+Lemma~\ref{lem:nonpos} & \lean{d_tail_nonpos}{L66-L76} \\
+Lemma~\ref{lem:lower} & \lean{d_tail_mul}{L78-L88}, \lean{d_tail_step}{L90-L119}, \lean{d_tail_ge}{L121-L143} \\
+Lemma~\ref{lem:size} & \lean{succ_mul_catalan_le}{L164-L168} \\
+Lemma~\ref{lem:consecutive} & \lean{succ_succ_mul_catalan_succ}{L170-L179}, \lean{catalan_succ_le}{L181-L185}, \lean{catalan_le_succ}{L187-L191} \\
+Series for $c_m$ and $d_m$ & \lean{hasSum_c}{L195-L198}, \lean{hasSum_d}{L200-L215} \\
+Decomposition~\eqref{eq:split} & \lean{hVeq}{L235-L240}, \lean{hfin}{L249-L257}, \lean{hterm}{L259-L264} \\
+Lemma~\ref{lem:tail} & \lean{htail_nonpos}{L266-L270}, \lean{htail_ge}{L275-L291}, \lean{hK1}{L293-L307} \\
+Proposition~\ref{prop:tail} & \lean{catalan_eq_ceil_mod_of_lt}{L315-L332} \\
+Theorem~\ref{thm:base} & \lean{catalan_eq_ceil_mod_iff}{L336-L368} \\
+Theorem~\ref{thm:base}, the case $(2,3)$ & \lean{catalan_ne_ceil_mod_two_three}{L370-L377} \\
+Theorem~\ref{thm:main} & \lean{catalan_eq_ceil_mod}{L381-L392} \\
+Proposition~\ref{prop:digits} & \lean{d_digit_bounds}{L411-L429}, \lean{d_rec}{L465-L475}, \lean{d_le_succ}{L477-L486}, \lean{d_le_catalan}{L488-L501}, \lean{ceil_eq_sum}{L219-L313}, \lean{ceil_eq_sum_of_lt}{L503-L527}, \lean{ceil_digit}{L529-L549}, \lean{catalan_triangle_digit}{L551-L565} \\
+Corollary~\ref{cor:fourpow} & \lean{catalan_eq_ceil_mod_four_pow}{L394-L404} \\
+Theorem~\ref{thm:central} & \lean{centralBinom_split}{L738-L746}, \lean{centralBinom_eq_floor_mod_iff}{L767-L853}, \lean{centralBinom_eq_floor_mod}{L855-L868} \\
+Proposition~\ref{prop:cdigits} & \lean{centralBinom_sum_add_tail}{L626-L722}, \lean{floor_eq_sum}{L872-L884}, \lean{floor_digit}{L886-L912}, \lean{floor_digit_four_pow}{L914-L927} \\
+\hline
+\end{tabular}
+\end{center}
+In the formal proofs of Theorem~\ref{thm:base} and Proposition~\ref{prop:digits}, the bases $3 \le B \le 7$ are
+handled by case analysis and numerical evaluation. Only the statements in the
+table are formalized. The remarks of Section~\ref{sec:remarks} and the
+correspondence between the written proofs and the formal ones are not.
+
+\section*{Use of AI tools}
+
+The formulas of Theorem~\ref{thm:main} and of Theorem~\ref{thm:central}
+for the base $4^{n+1}$ were found by the author. The exact conditions on the
+base in Theorems~\ref{thm:base} and~\ref{thm:central},
+Corollary~\ref{cor:fourpow}, the Lean formalization and the text of this note were prepared with substantial
+assistance from AI models (Claude, Anthropic, including Claude Fable~5.2, used
+through Claude Code). The statements listed in
+Section~\ref{sec:formalization} are checked by Lean; everything else,
+including the written proofs, the remarks and the account of earlier work,
+was reviewed by the author, who takes full responsibility for the content of
+this note.
+
+\begin{thebibliography}{99}
+
+\bibitem{andre}
+D.~Andr\'e, \emph{Solution directe du probl\`eme r\'esolu par M.~Bertrand},
+C.~R. Acad. Sci. Paris \textbf{105} (1887), 436--437.
+
+\bibitem{dpr}
+M.~Davis, H.~Putnam, and J.~Robinson, \emph{The decision problem for
+exponential Diophantine equations}, Ann. of Math. (2) \textbf{74} (1961),
+425--436.
+
+\bibitem{kronecker}
+L.~Kronecker, \emph{Grundz\"uge einer arithmetischen Theorie der algebraischen
+Gr\"ossen}, J. reine angew. Math. \textbf{92} (1882), 1--122.
+
+\bibitem{mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, Proceedings of
+the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs
+(CPP 2020), ACM, 2020, pp.~367--381.
+
+\bibitem{matiyasevich}
+Yu.~V. Matiyasevich, \emph{The Diophantineness of enumerable sets} (Russian),
+Dokl. Akad. Nauk SSSR \textbf{191} (1970), 279--282.
+
+\bibitem{mazzanti}
+S.~Mazzanti, \emph{Plain bases for classes of primitive recursive functions},
+Math. Log. Q. \textbf{48} (2002), 93--104.
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+language}, Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci.,
+Springer, 2021, pp.~625--635.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org}. Sequences A000108, A000984, A009766.
+
+\bibitem{prunescu-sauras}
+M.~Prunescu and L.~Sauras-Altuzarra, \emph{An arithmetic term for the
+factorial function}, Examples and Counterexamples \textbf{5} (2024), 100136.
+
+\bibitem{pss}
+M.~Prunescu, L.~Sauras-Altuzarra, and J.~M. Shunia, \emph{A minimal
+substitution basis for the Kalm\'ar elementary functions},
+\href{https://arxiv.org/abs/2505.23787}{arXiv:2505.23787} (2025).
+
+\bibitem{robinson}
+J.~Robinson, \emph{Existential definability in arithmetic}, Trans. Amer. Math.
+Soc. \textbf{72} (1952), 437--449.
+
+\bibitem{shunia}
+J.~M. Shunia, \emph{Polynomial quotient rings and Kronecker substitution for
+deriving combinatorial identities},
+\href{https://arxiv.org/abs/2404.00332}{arXiv:2404.00332} (2024).
+
+\bibitem{shunia-sauras}
+J.~M. Shunia and L.~Sauras-Altuzarra, \emph{Arithmetic terms for multinomial
+coefficient sums}, \href{https://arxiv.org/abs/2312.00301}{arXiv:2312.00301} (2023).
+
+\end{thebibliography}
+
+\end{document}
