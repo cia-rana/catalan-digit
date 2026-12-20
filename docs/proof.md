@@ -11,7 +11,7 @@ This is a written-out version of the proof formalized in Lean 4 + Mathlib ([`Cat
 - [3. Bounding the tail](#3-bounding-the-tail)
 - [4. Ceiling and remainder](#4-ceiling-and-remainder)
 - [5. The exact condition on the base](#5-the-exact-condition-on-the-base)
-- [6. The bases 4^(n+1) and 4^n](#6-the-bases-4n1-and-4n)
+- [6. The bases $4^{n+1}$ and $4^n$](#6-the-bases-4n1-and-4n)
 - [7. The central binomial coefficients](#7-the-central-binomial-coefficients)
 - [Correspondence with Lean](#correspondence-with-lean)
 
@@ -359,7 +359,7 @@ Lean: [`catalan_eq_ceil_mod_iff`](../lean/CatalanDigit.lean#L336-L368), [`catala
 - For $(n, B) = (2, 3)$ the tail is $T = 243/16 - 17 = -1.8125 < -1$, so the ceiling is $N - 1$ instead of $N$.
 - The smallest base is $C_n + 1$ for $n \ge 3$. Using it requires knowing $C_n$, so the interest of Theorem 2 lies in bases given by a formula in $n$: a base $b(n) \ge 3$ works exactly when $b(n) > C_n$.
 
-## 6. The bases 4^(n+1) and 4^n
+## 6. The bases $4^{n+1}$ and $4^n$
 
 *Proof of Theorem 1.* Let $B = 4^{n+1}$. Then $B \ge 4$, so $(n, B) \ne (2, 3)$, and $C_n \le 4^n < B$ by Lemma 1.6. Theorem 2 applies, and $4^{(n+1)(2n+1)} = B^{2n+1}$. ∎
 
