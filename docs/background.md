@@ -22,7 +22,7 @@ Writing this "dividing" idea as a mathematical formula gave the formula for the 
 ### 1.1 Arithmetic terms
 Can a sequence be written with a **fixed number** of additions, truncated subtractions, multiplications, integer divisions (rounded down), remainders and exponentiations, with no factorials, no summation signs and no recurrences? Such an expression is called an *arithmetic term* (this is the definition of Shunia and Sauras-Altuzarra, arXiv:2312.00301).
 
-All of these operations are on the non-negative integers. The *truncated subtraction* is $a \mathbin{\dot{-}} b = \max(a - b, 0)$: ordinary subtraction, except that a negative result is replaced by $0$. For example, $5 \mathbin{\dot{-}} 3 = 2$ and $3 \mathbin{\dot{-}} 5 = 0$. It is used because the result of an ordinary subtraction can leave the non-negative integers. In the formula of Theorem 1 the two subtractions, $4^{n+1} - 2$ and $4^{n+1} - 1$, are never negative, so there they agree with ordinary subtraction. The remainder is redundant in this list, since $a \bmod b = a \mathbin{\dot{-}} b \lfloor a/b \rfloor$.
+All of these operations are on the non-negative integers. The *truncated subtraction* is $a \mathbin{\dot{-}} b = \max(a - b, 0)$: ordinary subtraction, except that a negative result is replaced by $0$. For example, $5 \mathbin{\dot{-}} 3 = 2$ and $3 \mathbin{\dot{-}} 5 = 0$. It is used because the result of an ordinary subtraction can leave the non-negative integers. In the formula at the top of this note the two subtractions, $4^{n+1} - 2$ and $4^{n+1} - 1$, are never negative, so there they agree with ordinary subtraction. The remainder is redundant in this list, since $a \bmod b = a \mathbin{\dot{-}} b \lfloor a/b \rfloor$.
 
 - Mazzanti (2002) showed that every Kalmár elementary function (a very wide class of functions of at most iterated-exponential growth) can be written as an arithmetic term. More precisely, according to Prunescu, Sauras-Altuzarra and Shunia (2025), he showed that addition, truncated subtraction, multiplication, integer division and exponentiation suffice (no remainder is needed).
 - More recently, Prunescu and Sauras-Altuzarra (2024) gave an arithmetic term for the factorial, and Prunescu, Sauras-Altuzarra and Shunia (2025) showed that addition, remainder and $2^x$ suffice. Shunia (2024) derives formulas for sequences satisfying linear recurrences by Kronecker substitution; his Theorem 5.1 is an arithmetic term for the central binomial coefficients, $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ for $n \ge 1$, obtained by a computation in a quotient of a polynomial ring. It is a different formula from the one in §1.3. Shunia and Sauras-Altuzarra (arXiv:2312.00301) give arithmetic terms for sums of binomial coefficients and related quantities, starting from a theorem of the form "the coefficients of a **polynomial** can be read off as the digits of its value at a large enough base".
@@ -36,7 +36,7 @@ The formula above uses a ceiling, which is not in the list of operations. But fo
 C_n = \left\lfloor \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}} \right\rfloor \bmod 4^{n+1}
 ```
 
-which uses only the listed operations. Every subtraction has a positive result, so truncated subtraction on the natural numbers causes no problem (checked numerically for $0 \le n < 80$). The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
+which uses only the listed operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction (the rewritten formula was checked numerically for $0 \le n < 80$). The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
 
 ### 1.2 Starting point: binomial coefficients as digits
 The prototype of this kind of formula is the identity
@@ -106,13 +106,13 @@ Let $T$ be the sum of the tail and $N$ the integer we want; the value is $N + T$
 - If $0 \le T < 1$, then $\lfloor N+T \rfloor = N$: use **floor** (the formula for the central binomial coefficients; all coefficients are positive).
 - If $-1 < T \le 0$, then $\lceil N+T \rceil = N$: use **ceiling** (the Catalan formula; the coefficients with $k \ge n+2$ are negative).
 
-The proof shows $-C_{n+1}/(B(B-4)) \le T \le 0$. Only $-1 < T \le 0$ is needed. For $B = 4^{n+1}$ the lower bound is at least $-1/(B-4)$, which is tiny.
+For $B \ge 5$ the proof shows $-C_{n+1}/(B(B-4)) \le T \le 0$. Only $-1 < T \le 0$ is needed. For $B = 4^{n+1}$ with $n \ge 1$ the lower bound is at least $-1/(B-4)$, which is tiny. (For $n = 0$ the base is $4$, the bound does not apply, and the tail is $-1/9$ by direct computation.)
 
 ### 2.5 The choice of the base $B = 4^{n+1}$
 The base has two jobs.
 
 - **The last digit fits**: $C_n \le \binom{2n}{n} \le 4^n < B$.
-- **The tail is small**: the first negative coefficient is $-C_{n+1}$ and the following ones grow by a factor of at most $4$, so a geometric series keeps the tail above $-C_{n+1}/(B(B-4))$, which is tiny for this base.
+- **The tail is small**: the first negative coefficient is $-C_{n+1}$ and the following ones grow by a factor of at most $4$, so for $B \ge 5$ a geometric series keeps the tail above $-C_{n+1}/(B(B-4))$, which is tiny for this base when $n \ge 1$.
 
 Smaller bases also work.
 
@@ -135,7 +135,7 @@ C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\
 
 So the smallest base is $C_n + 1$ for $n \ge 3$ (and $3, 3, 4$ for $n = 0, 1, 2$).
 
-**Why.** A remainder mod $B$ is smaller than $B$, so $C_n < B$ is necessary. Conversely, the tail satisfies
+**Why.** A remainder mod $B$ is smaller than $B$, so $C_n < B$ is necessary. Conversely, for $B \ge 5$ the tail satisfies
 
 ```math
 0 \;\ge\; T \;\ge\; -\frac{C_{n+1}}{B(B-4)} ,

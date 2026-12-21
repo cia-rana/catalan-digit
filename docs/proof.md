@@ -365,7 +365,7 @@ Lean: [`catalan_eq_ceil_mod_iff`](../lean/CatalanDigit.lean#L336-L368), [`catala
 
 Lean: [`catalan_eq_ceil_mod`](../lean/CatalanDigit.lean#L381-L392)
 
-For this base, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4)$, so the tail is very small. Moreover the base $B$ digits of $\lceil V \rceil$ are exactly $d_0, \dots, d_n$: row $n$ of Catalan's triangle (Proposition 6 below).
+For this base and $n \ge 1$, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4)$, so the tail is very small. Moreover the base $B$ digits of $\lceil V \rceil$ are exactly $d_0, \dots, d_n$: row $n$ of Catalan's triangle (Proposition 6 below).
 
 > **Corollary 3 (base $4^n$).** For every integer $n \ge 1$,
 >
