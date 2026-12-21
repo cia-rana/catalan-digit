@@ -7,6 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 
 \emergencystretch=3em
+\raggedbottom
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -157,9 +158,11 @@ this kind are attributed to Robinson~\cite{robinson} in~\cite{shunia-sauras}
 and play a role in the solution of Hilbert's tenth
 problem~\cite{dpr,matiyasevich}.
 
-Expressions built from a fixed number of additions, subtractions,
-multiplications, integer divisions, exponentiations and remainders are called
-\emph{arithmetic terms}. Mazzanti~\cite{mazzanti} showed that every Kalm\'ar
+Expressions built from non-negative integer constants and variables by a
+fixed number of additions, truncated subtractions
+($a \mathbin{\dot{-}} b = \max(a-b, 0)$), multiplications, integer divisions,
+remainders and exponentiations are called
+\emph{arithmetic terms}~\cite{shunia-sauras}. Mazzanti~\cite{mazzanti} showed that every Kalm\'ar
 elementary function can be written as such an expression, even without
 remainders (see~\cite{pss}), and there has been recent work on explicit arithmetic terms for the factorial, for sums
 of binomial coefficients and for C-recursive
@@ -605,6 +608,8 @@ therefore be written with integer division only:
     \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}}
   \right\rfloor \bmod 4^{n+1} .
 \]
+Every subtraction in this expression has a positive result, so it agrees with
+the truncated subtraction, and the expression is an arithmetic term.
 This is not an efficient way to compute $C_n$: the numbers involved have
 about $4n^2$ bits.
 
@@ -685,7 +690,8 @@ correspondence between the written proofs and the formal ones are not.
 The formulas of Theorem~\ref{thm:main} and of Theorem~\ref{thm:central}
 for the base $4^{n+1}$ were found by the author. The exact conditions on the
 base in Theorems~\ref{thm:base} and~\ref{thm:central},
-Corollary~\ref{cor:fourpow}, the Lean formalization and the text of this note were prepared with substantial
+Corollary~\ref{cor:fourpow}, Propositions~\ref{prop:digits}
+and~\ref{prop:cdigits}, the Lean formalization and the text of this note were prepared with substantial
 assistance from AI models (Claude, Anthropic, including Claude Fable~5.2, used
 through Claude Code). The statements listed in
 Section~\ref{sec:formalization} are checked by Lean; everything else,

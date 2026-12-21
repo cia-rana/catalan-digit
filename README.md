@@ -16,7 +16,7 @@ Here $C_n = \frac{1}{n+1}\binom{2n}{n}$. The formula uses a fixed number of elem
 
 ## Why it works
 
-Expand $\dfrac{1-2x}{(1-x)^{n+2}}$ as a power series. The coefficients of $x^0, \dots, x^n$ are row $n$ of Catalan's triangle ([A009766](https://oeis.org/A009766)), and the coefficient of $x^n$ is $C_n$. Substituting $x = 1/B$ with $B = 4^{n+1}$ lines these coefficients up as base $B$ digits. The remaining terms are negative and add up to more than $-1$, so taking the ceiling removes them, and $C_n$ is the last digit.
+Expand $\dfrac{1-2x}{(1-x)^{n+2}}$ as a power series. The coefficients of $x^0, \dots, x^n$ are row $n$ of Catalan's triangle ([A009766](https://oeis.org/A009766)), and the coefficient of $x^n$ is $C_n$. Substituting $x = 1/B$ with $B = 4^{n+1}$ lines these coefficients up as base $B$ digits. The next term is zero, and the terms after it are negative and add up to more than $-1$, so taking the ceiling removes them, and $C_n$ is the last digit.
 
 Example ($n = 3$, $B = 256$): the value inside the ceiling is $16975108.9997\ldots$, and $16975109 = 1\cdot 256^3 + 3\cdot 256^2 + 5\cdot 256 + 5$. The digits $1, 3, 5, 5$ are row 3 of Catalan's triangle, and the last one is $C_3 = 5$.
 
@@ -28,7 +28,7 @@ The base $4^{n+1}$ is not special. For an integer $B \ge 3$, apart from the sing
 C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\Longleftrightarrow\qquad C_n < B .
 ```
 
-So the smallest base is $C_n + 1$ for $n \ge 3$, and any base given by an expression in $n$ works exactly when it is larger than $C_n$. In particular the smaller base $B = 4^n$ works for every $n \ge 1$:
+So the smallest base is $C_n + 1$ for $n \ge 3$, and a base $b(n) \ge 3$ given by an expression in $n$ works exactly when it is larger than $C_n$ (apart from the case above). In particular the smaller base $B = 4^n$ works for every $n \ge 1$:
 
     a(n) = ceiling(4^(n*(2*n+1)) * (4^n-2) / (4^n-1)^(n+2)) mod 4^n
 
@@ -60,7 +60,7 @@ With a base $B \ge 2$ in place of $4^{n+1}$, this formula holds exactly when $B 
 
 | Theorem | Statement |
 | --- | --- |
-| `catalan_eq_ceil_mod` | the formula above, for all $n \ge 0$ |
+| `catalan_eq_ceil_mod` | the formula at the top of this page (base $4^{n+1}$), for all $n \ge 0$ |
 | `catalan_eq_ceil_mod_iff` | for $B \ge 3$ and $(n, B) \ne (2, 3)$: the formula with base $B$ holds if and only if $C_n < B$ |
 | `catalan_eq_ceil_mod_four_pow` | the base $4^n$, for all $n \ge 1$ |
 | `ceil_digit` | for every base $B \ge 3$ with $C_n < B$ and $(n, B) \ne (2, 3)$, all the base $B$ digits of the integer are row $n$ of Catalan's triangle |
