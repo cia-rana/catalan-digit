@@ -4,8 +4,8 @@
 <</Title <FEFF30AB30BF30E930F365703092300C6841300D3068305730668AAD307F51FA30595F0F306E8A3C660E>
 /Creator (Mozilla/5.0 \(Windows NT 10.0; Win64; x64\) AppleWebKit/537.36 \(KHTML, like Gecko\) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0)
 /Producer (Skia/PDF m159)
-/CreationDate (D:20261221130247+00'00')
-/ModDate (D:20261221130247+00'00')>>
+/CreationDate (D:20261221133314+00'00')
+/ModDate (D:20261221133314+00'00')>>
 endobj
 3 0 obj
 <</ca 1
@@ -19,7 +19,7 @@ endobj
 /Rect [57 715.91998 90.75 727.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/docs/proof.md)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/docs/proof.md)>>
 /StructParent 1>>
 endobj
 11 0 obj
@@ -30,7 +30,7 @@ endobj
 /Rect [99.75 715.91998 120 727.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/docs/proof.ja.pdf)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/docs/proof.ja.pdf)>>
 /StructParent 2>>
 endobj
 12 0 obj
@@ -41,7 +41,7 @@ endobj
 /Rect [129 715.91998 150.75 727.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/docs/background.ja.md)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/docs/background.ja.md)>>
 /StructParent 3>>
 endobj
 13 0 obj
@@ -52,7 +52,7 @@ endobj
 /Rect [160.5 715.91998 228.75 727.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean)>>
 /StructParent 4>>
 endobj
 14 0 obj
@@ -63,7 +63,7 @@ endobj
 /Rect [235.5 687.41998 324 699.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean)>>
 /StructParent 5>>
 endobj
 15 0 obj
@@ -391,7 +391,7 @@ endobj
 /Rect [98.25 288.41998 197.25 300.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L381-L392)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L381-L392)>>
 /StructParent 41>>
 endobj
 51 0 obj
@@ -434,7 +434,7 @@ endobj
 /Rect [98.25 639.41998 218.25 651.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L336-L368)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L336-L368)>>
 /StructParent 43>>
 endobj
 54 0 obj
@@ -445,7 +445,7 @@ endobj
 /Rect [231.75 639.41998 383.25 651.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L370-L377)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L370-L377)>>
 /StructParent 44>>
 endobj
 55 0 obj
@@ -497,7 +497,7 @@ endobj
 /Rect [96 398.66998 101.25 410.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L43-L44)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L43-L44)>>
 /StructParent 47>>
 endobj
 60 0 obj
@@ -508,7 +508,7 @@ endobj
 /Rect [106.5 398.66998 111.75 410.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L46-L49)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L46-L49)>>
 /StructParent 48>>
 endobj
 61 0 obj
@@ -519,7 +519,7 @@ endobj
 /Rect [96 247.91998 126.75 259.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L51-L59)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L51-L59)>>
 /StructParent 49>>
 endobj
 62 0 obj
@@ -558,7 +558,7 @@ endobj
 /Rect [96 740.66998 137.25 752.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L61-L64)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L61-L64)>>
 /StructParent 51>>
 endobj
 65 0 obj
@@ -569,7 +569,7 @@ endobj
 /Rect [96 541.16998 168.75 553.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L145-L162)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L145-L162)>>
 /StructParent 52>>
 endobj
 66 0 obj
@@ -580,7 +580,7 @@ endobj
 /Rect [96 333.41998 163.5 345.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L66-L76)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L66-L76)>>
 /StructParent 53>>
 endobj
 67 0 obj
@@ -591,7 +591,7 @@ endobj
 /Rect [96 100.919983 147.75 112.919983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L78-L88)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L78-L88)>>
 /StructParent 54>>
 endobj
 68 0 obj
@@ -630,7 +630,7 @@ endobj
 /Rect [96 634.91998 153 646.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L90-L119)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L90-L119)>>
 /StructParent 56>>
 endobj
 72 0 obj
@@ -641,7 +641,7 @@ endobj
 /Rect [167.25 634.91998 213.75 646.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L121-L143)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L121-L143)>>
 /StructParent 57>>
 endobj
 73 0 obj
@@ -652,7 +652,7 @@ endobj
 /Rect [96 457.91998 195 469.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L164-L168)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L164-L168)>>
 /StructParent 58>>
 endobj
 74 0 obj
@@ -663,7 +663,7 @@ endobj
 /Rect [96 325.16998 231.75 337.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L170-L179)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L170-L179)>>
 /StructParent 59>>
 endobj
 75 0 obj
@@ -674,7 +674,7 @@ endobj
 /Rect [245.25 325.16998 323.25 337.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L181-L185)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L181-L185)>>
 /StructParent 60>>
 endobj
 76 0 obj
@@ -685,7 +685,7 @@ endobj
 /Rect [337.5 325.16998 415.5 337.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L187-L191)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L187-L191)>>
 /StructParent 61>>
 endobj
 77 0 obj
@@ -696,7 +696,7 @@ endobj
 /Rect [57 156.419983 99 168.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L195-L198)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L195-L198)>>
 /StructParent 62>>
 endobj
 78 0 obj
@@ -734,7 +734,7 @@ endobj
 /Rect [96 770.66998 137.25 782.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L200-L215)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L200-L215)>>
 /StructParent 64>>
 endobj
 85 0 obj
@@ -745,7 +745,7 @@ endobj
 /Rect [154.5 598.91998 175.5 610.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L235-L240)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L235-L240)>>
 /StructParent 65>>
 endobj
 86 0 obj
@@ -756,7 +756,7 @@ endobj
 /Rect [189 598.91998 215.25 610.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L242-L243)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L242-L243)>>
 /StructParent 66>>
 endobj
 87 0 obj
@@ -767,7 +767,7 @@ endobj
 /Rect [96 460.16998 122.25 472.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L245)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L245)>>
 /StructParent 67>>
 endobj
 88 0 obj
@@ -778,7 +778,7 @@ endobj
 /Rect [135.75 460.16998 156.75 472.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L249-L257)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L249-L257)>>
 /StructParent 68>>
 endobj
 89 0 obj
@@ -789,7 +789,7 @@ endobj
 /Rect [170.25 460.16998 196.5 472.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L259-L264)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L259-L264)>>
 /StructParent 69>>
 endobj
 90 0 obj
@@ -800,7 +800,7 @@ endobj
 /Rect [415.5 283.16998 478.5 295.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L266-L270)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L266-L270)>>
 /StructParent 70>>
 endobj
 91 0 obj
@@ -811,7 +811,7 @@ endobj
 /Rect [381 101.669983 423 113.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L275-L291)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L275-L291)>>
 /StructParent 71>>
 endobj
 92 0 obj
@@ -822,7 +822,7 @@ endobj
 /Rect [436.5 101.669983 452.25 113.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L293-L307)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L293-L307)>>
 /StructParent 72>>
 endobj
 93 0 obj
@@ -864,7 +864,7 @@ endobj
 /Rect [98.25 619.91998 228.75 631.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L315-L332)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L315-L332)>>
 /StructParent 74>>
 endobj
 97 0 obj
@@ -875,7 +875,7 @@ endobj
 /Rect [121.5 513.41998 147.75 525.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L310-L312)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L310-L312)>>
 /StructParent 75>>
 endobj
 98 0 obj
@@ -886,7 +886,7 @@ endobj
 /Rect [96 364.91998 126.75 376.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L322-L330)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L322-L330)>>
 /StructParent 76>>
 endobj
 99 0 obj
@@ -923,7 +923,7 @@ endobj
 /Rect [96 465.41998 216 477.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L336-L368)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L336-L368)>>
 /StructParent 78>>
 endobj
 103 0 obj
@@ -934,7 +934,7 @@ endobj
 /Rect [229.5 465.41998 381 477.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L370-L377)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L370-L377)>>
 /StructParent 79>>
 endobj
 104 0 obj
@@ -945,7 +945,7 @@ endobj
 /Rect [96 184.16998 195 196.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L381-L392)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L381-L392)>>
 /StructParent 80>>
 endobj
 105 0 obj
@@ -989,7 +989,7 @@ endobj
 /Rect [98.25 690.41998 244.5 702.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L394-L404)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L394-L404)>>
 /StructParent 82>>
 endobj
 108 0 obj
@@ -1000,7 +1000,7 @@ endobj
 /Rect [98.25 211.91998 150 223.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L529-L549)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L529-L549)>>
 /StructParent 83>>
 endobj
 109 0 obj
@@ -1011,7 +1011,7 @@ endobj
 /Rect [164.25 211.91998 279 223.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L551-L565)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L551-L565)>>
 /StructParent 84>>
 endobj
 110 0 obj
@@ -1053,7 +1053,7 @@ endobj
 /Rect [192.75 718.16998 266.25 730.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L411-L429)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L411-L429)>>
 /StructParent 86>>
 endobj
 113 0 obj
@@ -1064,7 +1064,7 @@ endobj
 /Rect [349.5 601.16998 375.75 613.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L465-L475)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L465-L475)>>
 /StructParent 87>>
 endobj
 114 0 obj
@@ -1075,7 +1075,7 @@ endobj
 /Rect [390 601.16998 436.5 613.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L477-L486)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L477-L486)>>
 /StructParent 88>>
 endobj
 115 0 obj
@@ -1086,7 +1086,7 @@ endobj
 /Rect [450.75 601.16998 513 613.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L488-L501)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L488-L501)>>
 /StructParent 89>>
 endobj
 116 0 obj
@@ -1097,7 +1097,7 @@ endobj
 /Rect [161.25 539.66998 219 551.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L219-L313)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L219-L313)>>
 /StructParent 90>>
 endobj
 117 0 obj
@@ -1108,7 +1108,7 @@ endobj
 /Rect [253.5 426.41998 342 438.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L503-L527)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L503-L527)>>
 /StructParent 91>>
 endobj
 118 0 obj
@@ -1178,7 +1178,7 @@ endobj
 /Rect [98.25 770.66998 249.75 782.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L767-L853)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L767-L853)>>
 /StructParent 94>>
 endobj
 122 0 obj
@@ -1189,7 +1189,7 @@ endobj
 /Rect [263.25 770.66998 393.75 782.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L855-L868)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L855-L868)>>
 /StructParent 95>>
 endobj
 123 0 obj
@@ -1200,7 +1200,7 @@ endobj
 /Rect [454.5 449.66998 527.25 461.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L572-L590)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L572-L590)>>
 /StructParent 96>>
 endobj
 124 0 obj
@@ -1211,7 +1211,7 @@ endobj
 /Rect [57 433.16998 150.75 445.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L592-L602)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L592-L602)>>
 /StructParent 97>>
 endobj
 125 0 obj
@@ -1222,7 +1222,7 @@ endobj
 /Rect [154.5 325.91998 248.25 337.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L738-L746)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L738-L746)>>
 /StructParent 98>>
 endobj
 126 0 obj
@@ -1233,7 +1233,7 @@ endobj
 /Rect [57 226.91998 219 238.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L748-L765)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L748-L765)>>
 /StructParent 99>>
 endobj
 127 0 obj
@@ -1274,7 +1274,7 @@ endobj
 /Rect [96 670.91998 189.75 682.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L604-L612)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L604-L612)>>
 /StructParent 101>>
 endobj
 130 0 obj
@@ -1285,7 +1285,7 @@ endobj
 /Rect [203.25 670.91998 303 682.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L614-L624)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L614-L624)>>
 /StructParent 102>>
 endobj
 131 0 obj
@@ -1296,7 +1296,7 @@ endobj
 /Rect [316.5 670.91998 468 682.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L767-L853)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L767-L853)>>
 /StructParent 103>>
 endobj
 132 0 obj
@@ -1307,7 +1307,7 @@ endobj
 /Rect [96 544.16998 226.5 556.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L855-L868)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L855-L868)>>
 /StructParent 104>>
 endobj
 133 0 obj
@@ -1318,7 +1318,7 @@ endobj
 /Rect [98.25 280.91998 155.25 292.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L886-L912)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L886-L912)>>
 /StructParent 105>>
 endobj
 134 0 obj
@@ -1329,7 +1329,7 @@ endobj
 /Rect [169.5 280.91998 273.75 292.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L914-L927)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L914-L927)>>
 /StructParent 106>>
 endobj
 135 0 obj
@@ -1340,7 +1340,7 @@ endobj
 /Rect [96 97.919983 226.5 109.919983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L626-L722)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L626-L722)>>
 /StructParent 107>>
 endobj
 136 0 obj
@@ -1351,7 +1351,7 @@ endobj
 /Rect [240 97.919983 303 109.919983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L872-L884)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L872-L884)>>
 /StructParent 108>>
 endobj
 137 0 obj
@@ -1395,7 +1395,7 @@ endobj
 /Rect [138.75 568.91998 144 580.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L43-L44)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L43-L44)>>
 /StructParent 110>>
 endobj
 140 0 obj
@@ -1406,7 +1406,7 @@ endobj
 /Rect [156 568.91998 161.25 580.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L46-L49)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L46-L49)>>
 /StructParent 111>>
 endobj
 141 0 obj
@@ -1417,7 +1417,7 @@ endobj
 /Rect [138.75 547.91998 169.5 559.16998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L51-L59)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L51-L59)>>
 /StructParent 112>>
 endobj
 142 0 obj
@@ -1428,7 +1428,7 @@ endobj
 /Rect [138.75 527.66998 180 538.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L61-L64)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L61-L64)>>
 /StructParent 113>>
 endobj
 143 0 obj
@@ -1439,7 +1439,7 @@ endobj
 /Rect [138.75 506.66998 211.5 517.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L145-L162)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L145-L162)>>
 /StructParent 114>>
 endobj
 144 0 obj
@@ -1450,7 +1450,7 @@ endobj
 /Rect [138.75 485.66998 206.25 496.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L66-L76)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L66-L76)>>
 /StructParent 115>>
 endobj
 145 0 obj
@@ -1461,7 +1461,7 @@ endobj
 /Rect [138.75 465.41998 190.5 476.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L78-L88)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L78-L88)>>
 /StructParent 116>>
 endobj
 146 0 obj
@@ -1472,7 +1472,7 @@ endobj
 /Rect [203.25 465.41998 260.25 476.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L90-L119)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L90-L119)>>
 /StructParent 117>>
 endobj
 147 0 obj
@@ -1483,7 +1483,7 @@ endobj
 /Rect [273 465.41998 320.25 476.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L121-L143)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L121-L143)>>
 /StructParent 118>>
 endobj
 148 0 obj
@@ -1494,7 +1494,7 @@ endobj
 /Rect [138.75 444.41998 237.75 455.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L164-L168)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L164-L168)>>
 /StructParent 119>>
 endobj
 149 0 obj
@@ -1505,7 +1505,7 @@ endobj
 /Rect [138.75 423.41998 274.5 434.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L170-L179)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L170-L179)>>
 /StructParent 120>>
 endobj
 150 0 obj
@@ -1516,7 +1516,7 @@ endobj
 /Rect [286.5 423.41998 365.25 434.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L181-L185)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L181-L185)>>
 /StructParent 121>>
 endobj
 151 0 obj
@@ -1527,7 +1527,7 @@ endobj
 /Rect [377.25 423.41998 456 434.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L187-L191)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L187-L191)>>
 /StructParent 122>>
 endobj
 152 0 obj
@@ -1538,7 +1538,7 @@ endobj
 /Rect [138.75 403.16998 180 414.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L195-L198)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L195-L198)>>
 /StructParent 123>>
 endobj
 153 0 obj
@@ -1549,7 +1549,7 @@ endobj
 /Rect [192.75 403.16998 234.75 414.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L200-L215)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L200-L215)>>
 /StructParent 124>>
 endobj
 154 0 obj
@@ -1560,7 +1560,7 @@ endobj
 /Rect [138.75 374.66998 159 385.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L235-L240)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L235-L240)>>
 /StructParent 125>>
 endobj
 155 0 obj
@@ -1571,7 +1571,7 @@ endobj
 /Rect [171.75 374.66998 192.75 385.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L249-L257)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L249-L257)>>
 /StructParent 126>>
 endobj
 156 0 obj
@@ -1582,7 +1582,7 @@ endobj
 /Rect [205.5 374.66998 231 385.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L259-L264)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L259-L264)>>
 /StructParent 127>>
 endobj
 157 0 obj
@@ -1593,7 +1593,7 @@ endobj
 /Rect [138.75 346.16998 201 357.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L266-L270)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L266-L270)>>
 /StructParent 128>>
 endobj
 158 0 obj
@@ -1604,7 +1604,7 @@ endobj
 /Rect [213.75 346.16998 255.75 357.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L275-L291)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L275-L291)>>
 /StructParent 129>>
 endobj
 159 0 obj
@@ -1615,7 +1615,7 @@ endobj
 /Rect [267.75 346.16998 283.5 357.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L293-L307)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L293-L307)>>
 /StructParent 130>>
 endobj
 160 0 obj
@@ -1626,7 +1626,7 @@ endobj
 /Rect [138.75 325.16998 164.25 336.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L310-L312)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L310-L312)>>
 /StructParent 131>>
 endobj
 161 0 obj
@@ -1637,7 +1637,7 @@ endobj
 /Rect [177 325.16998 208.5 336.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L322-L330)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L322-L330)>>
 /StructParent 132>>
 endobj
 162 0 obj
@@ -1648,7 +1648,7 @@ endobj
 /Rect [138.75 304.16998 269.25 315.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L315-L332)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L315-L332)>>
 /StructParent 133>>
 endobj
 163 0 obj
@@ -1659,7 +1659,7 @@ endobj
 /Rect [138.75 276.41998 258.75 287.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L336-L368)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L336-L368)>>
 /StructParent 134>>
 endobj
 164 0 obj
@@ -1670,7 +1670,7 @@ endobj
 /Rect [270.75 276.41998 422.25 287.66998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L370-L377)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L370-L377)>>
 /StructParent 135>>
 endobj
 165 0 obj
@@ -1681,7 +1681,7 @@ endobj
 /Rect [138.75 239.66998 237.75 250.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L381-L392)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L381-L392)>>
 /StructParent 136>>
 endobj
 166 0 obj
@@ -1692,7 +1692,7 @@ endobj
 /Rect [138.75 211.16998 211.5 222.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L411-L429)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L411-L429)>>
 /StructParent 137>>
 endobj
 167 0 obj
@@ -1703,7 +1703,7 @@ endobj
 /Rect [224.25 211.16998 250.5 222.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L465-L475)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L465-L475)>>
 /StructParent 138>>
 endobj
 168 0 obj
@@ -1714,7 +1714,7 @@ endobj
 /Rect [262.5 211.16998 309.75 222.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L477-L486)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L477-L486)>>
 /StructParent 139>>
 endobj
 169 0 obj
@@ -1725,7 +1725,7 @@ endobj
 /Rect [322.5 211.16998 384.75 222.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L488-L501)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L488-L501)>>
 /StructParent 140>>
 endobj
 170 0 obj
@@ -1736,7 +1736,7 @@ endobj
 /Rect [397.5 211.16998 454.5 222.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L219-L313)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L219-L313)>>
 /StructParent 141>>
 endobj
 171 0 obj
@@ -1747,7 +1747,7 @@ endobj
 /Rect [138.75 196.16998 227.25 207.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L503-L527)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L503-L527)>>
 /StructParent 142>>
 endobj
 172 0 obj
@@ -1758,7 +1758,7 @@ endobj
 /Rect [240 196.16998 291.75 207.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L529-L549)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L529-L549)>>
 /StructParent 143>>
 endobj
 173 0 obj
@@ -1769,7 +1769,7 @@ endobj
 /Rect [304.5 196.16998 419.25 207.41998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L551-L565)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L551-L565)>>
 /StructParent 144>>
 endobj
 174 0 obj
@@ -1780,7 +1780,7 @@ endobj
 /Rect [138.75 167.669983 285 178.91998]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L394-L404)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L394-L404)>>
 /StructParent 145>>
 endobj
 175 0 obj
@@ -1791,7 +1791,7 @@ endobj
 /Rect [138.75 139.169983 211.5 150.419983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L572-L590)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L572-L590)>>
 /StructParent 146>>
 endobj
 176 0 obj
@@ -1802,7 +1802,7 @@ endobj
 /Rect [224.25 139.169983 318 150.419983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L592-L602)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L592-L602)>>
 /StructParent 147>>
 endobj
 177 0 obj
@@ -1813,7 +1813,7 @@ endobj
 /Rect [330.75 139.169983 424.5 150.419983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L604-L612)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L604-L612)>>
 /StructParent 148>>
 endobj
 178 0 obj
@@ -1824,7 +1824,7 @@ endobj
 /Rect [138.75 123.419983 237.75 134.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L614-L624)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L614-L624)>>
 /StructParent 149>>
 endobj
 179 0 obj
@@ -1835,7 +1835,7 @@ endobj
 /Rect [250.5 123.419983 344.25 134.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L738-L746)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L738-L746)>>
 /StructParent 150>>
 endobj
 180 0 obj
@@ -1846,7 +1846,7 @@ endobj
 /Rect [357 123.419983 518.25 134.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L748-L765)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L748-L765)>>
 /StructParent 151>>
 endobj
 181 0 obj
@@ -1857,7 +1857,7 @@ endobj
 /Rect [138.75 107.669983 289.5 118.919983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L767-L853)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L767-L853)>>
 /StructParent 152>>
 endobj
 182 0 obj
@@ -1868,7 +1868,7 @@ endobj
 /Rect [302.25 107.669983 432.75 118.919983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L855-L868)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L855-L868)>>
 /StructParent 153>>
 endobj
 183 0 obj
@@ -1879,7 +1879,7 @@ endobj
 /Rect [138.75 87.419983 269.25 98.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L626-L722)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L626-L722)>>
 /StructParent 154>>
 endobj
 184 0 obj
@@ -1890,7 +1890,7 @@ endobj
 /Rect [281.25 87.419983 344.25 98.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L872-L884)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L872-L884)>>
 /StructParent 155>>
 endobj
 185 0 obj
@@ -1901,7 +1901,7 @@ endobj
 /Rect [357 87.419983 414 98.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L886-L912)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L886-L912)>>
 /StructParent 156>>
 endobj
 186 0 obj
@@ -1912,7 +1912,7 @@ endobj
 /Rect [426.75 87.419983 531 98.669983]
 /A <</Type /Action
 /S /URI
-/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.1/lean/CatalanDigit.lean#L914-L927)>>
+/URI (https://github.com/cia-rana/catalan-digit/blob/v1.0.2/lean/CatalanDigit.lean#L914-L927)>>
 /StructParent 157>>
 endobj
 187 0 obj
