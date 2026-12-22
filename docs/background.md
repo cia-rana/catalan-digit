@@ -2,7 +2,7 @@
 
 [日本語版](background.ja.md) · [Proof](proof.md) · [Lean source](../lean/CatalanDigit.lean)
 
-The formula in question (listed in OEIS A000108):
+This note is about the following formula, where $C_n$ is the $n$-th Catalan number. It holds for every integer $n \ge 0$ and is listed in OEIS A000108.
 
 ```math
 C_n = \left\lceil \frac{4^{(n+1)(2n+1)}\,(4^{n+1}-2)}{(4^{n+1}-1)^{n+2}} \right\rceil \bmod 4^{n+1}
@@ -15,33 +15,37 @@ The proof itself is in [proof.md](proof.md) and [CatalanDigit.lean](../lean/Cata
 ## 1. Background
 
 ### 1.1 How it started
-The formula came up while shortening a Lean program that prints the Catalan numbers, as a code golf exercise (writing a program in as few characters as possible). Along the way, the classical trick of reading binomial coefficients as the digits of $(B+1)^m$ (§1.2) turned into the opposite move: **divide** by $(B-1)^m$, expand as a power series, and read the coefficients as digits.
+The formula came up while shortening a Lean program that prints the Catalan numbers, as a code golf exercise (writing a program in as few characters as possible). Along the way, the classical trick of reading binomial coefficients as the digits of a power of $B+1$ (§1.2) turned into the opposite move: **divide** by a power of $B-1$, expand as a power series, and read the coefficients as digits.
 
-Writing this "dividing" idea as a mathematical formula gave the formula for the central binomial coefficients (§1.3). Replacing the generating function by $(1-2x)/(1-x)^{n+2}$, in order to remove the final division by $n+1$, gave the formula for the Catalan numbers, which is now listed in A000108.
+Writing this "dividing" idea as a mathematical formula gave the formula for the central binomial coefficients (§1.3). Dividing a central binomial coefficient by $n+1$ gives a Catalan number; replacing the generating function by $(1-2x)/(1-x)^{n+2}$, in order to remove this division, gave the formula for the Catalan numbers, which is now listed in A000108.
 
 ### 1.2 Starting point: binomial coefficients as digits
 The prototype of this kind of formula is the identity
 
 ```math
-\binom{n}{k} = \left\lfloor \frac{(B+1)^n}{B^k} \right\rfloor \bmod B \qquad (B > 2^n) .
+\binom{n}{k} = \left\lfloor \frac{(B+1)^n}{B^k} \right\rfloor \bmod B \qquad (0 \le k \le n,\ B > 2^n) .
 ```
 
 Since $(B+1)^n = \sum_k \binom{n}{k} B^k$ and every coefficient is smaller than $B$, the base $B$ digits of $(B+1)^n$ are exactly the binomial coefficients. Dividing by $B^k$, rounding down and reducing mod $B$ extracts the $k$-th digit.
 
-Identities of this kind are said to go back to Julia Robinson's 1952 paper "Existential definability in arithmetic" (according to Shunia and Sauras-Altuzarra, 2025), and they later became one of the ingredients in the solution of Hilbert's tenth problem (the MRDP theorem), where one needs to know that binomial coefficients are Diophantine.
+According to Shunia and Sauras-Altuzarra (2025), an identity of this kind was first established by Julia Robinson (in her 1952 paper "Existential definability in arithmetic"). Reading binomial coefficients as digits later became one of the ingredients in the solution of Hilbert's tenth problem (the MRDP theorem), where one needs to know that binomial coefficients are Diophantine.
 
 ### 1.3 From the central binomial coefficients (A000984) to the Catalan numbers
-Applying the same idea to a **power series** instead of a **polynomial** gives a formula for the central binomial coefficients:
+Now apply the same idea to a **power series** instead of a **polynomial**, namely
 
 ```math
-\frac{1}{(1-x)^{n+1}} = \sum_{k\ge 0} \binom{n+k}{k} x^k
-\quad\Longrightarrow\quad
-\binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{(4^{n+1}-1)^{n+1}} \right\rfloor \bmod 4^{n+1}
+\frac{1}{(1-x)^{n+1}} = \sum_{k\ge 0} \binom{n+k}{k} x^k ,
+```
+
+whose coefficient of $x^n$ is $\binom{2n}{n}$. Substituting $x = 1/B$ with $B = 4^{n+1}$, multiplying by $B^n$ and extracting the last digit gives a formula for the central binomial coefficients:
+
+```math
+\binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{(4^{n+1}-1)^{n+1}} \right\rfloor \bmod 4^{n+1} .
 ```
 
 (The central binomial coefficients are OEIS A000984. The formula is proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod`.)
 
-A Catalan number is $\binom{2n}{n}$ minus a correction, so we put the same correction into the generating function. This gives $(1-2x)/(1-x)^{n+2}$, and the Catalan formula is this generating function read in the same way. Because of the correction, some coefficients become negative, and the floor turns into a ceiling (§2.4).
+A Catalan number can be written as $C_n = \binom{2n}{n} - \binom{2n}{n+1}$. Subtracting $x/(1-x)^{n+2}$ from the generating function above makes the coefficient of $x^n$ exactly $C_n$ (§2.2). This gives $(1-2x)/(1-x)^{n+2}$, and the Catalan formula is this generating function read in the same way. Because of the subtraction, some coefficients become negative, and the floor turns into a ceiling (§2.4).
 
 ### 1.4 Context: arithmetic terms and related work
 This subsection places the formula in the literature. It is not needed to follow the formula or its proof.
@@ -52,7 +56,7 @@ All of these operations are on the non-negative integers. The *truncated subtrac
 
 - Mazzanti (2002) showed that every Kalmár elementary function (a very wide class of functions of at most iterated-exponential growth) can be written as an arithmetic term. More precisely, according to Prunescu, Sauras-Altuzarra and Shunia (2025), he showed that addition, truncated subtraction, multiplication, integer division and exponentiation suffice (no remainder is needed).
 - More recently, Prunescu and Sauras-Altuzarra (2024) gave an arithmetic term for the factorial, and Prunescu, Sauras-Altuzarra and Shunia (2025) showed that addition, remainder and $2^x$ suffice. Shunia (2024) derives formulas for sequences satisfying linear recurrences by Kronecker substitution; his Theorem 5.1 is an arithmetic term for the central binomial coefficients, $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ for $n \ge 1$, obtained by a computation in a quotient of a polynomial ring. It is a different formula from the one in §1.3. Shunia and Sauras-Altuzarra (2025) give arithmetic terms for sums of binomial coefficients and related quantities, starting from a theorem of the form "the coefficients of a **polynomial** can be read off as the digits of its value at a large enough base".
-- These works are mostly about polynomials (digits produced by multiplication). As of 8 December 2026, I did not find, in the literature I searched or in the OEIS, the formulas for the Catalan numbers or the central binomial coefficients obtained by **dividing** by $(B-1)^m$ and expanding a power series (I may have missed something). The closest relative I know of is a formula in the paper of Shunia and Sauras-Altuzarra that obtains partial sums of binomial coefficients by dividing by $2^n - 1$.
+- These works are mostly about polynomials (digits produced by multiplication). As of 8 December 2026, I did not find, in the literature I searched or in the OEIS, the formulas for the Catalan numbers or the central binomial coefficients obtained by **dividing** by $(B-1)^m$ and expanding a power series (I may have missed something). The closest relative I know of is a formula that obtains partial sums of binomial coefficients by dividing by $2^n - 1$ (Theorem 3.2 in the paper of Shunia and Sauras-Altuzarra, who attribute it to Boardman).
 
 The usual closed form $\binom{2n}{n}/(n+1)$ uses a binomial coefficient (that is, factorials), so it is not an arithmetic term **as written**. (Binomial coefficients themselves can be written as arithmetic terms, so it was already known that the Catalan numbers have one.)
 
