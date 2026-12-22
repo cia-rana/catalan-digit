@@ -62,7 +62,7 @@ The formula above uses a ceiling, which is not in the list of operations. But fo
 C_n = \left\lfloor \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}} \right\rfloor \bmod 4^{n+1}
 ```
 
-which uses only the listed operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction (the rewritten formula was checked numerically for $0 \le n < 80$). The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
+which uses only the listed operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction. The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
 
 ---
 
@@ -92,7 +92,7 @@ For $k = n$ we get $T(n,n) = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classic
 Substituting $x = 1/B$ in a power series and multiplying by $B^{m}$ gives
 
 ```math
-B^{m} f(1/B) = \sum_k a_k B^{m-k} .
+B^{m} f\!\left(\frac{1}{B}\right) = \sum_k a_k B^{m-k} .
 ```
 
 If $0 \le a_k < B$, this is a base $B$ expansion, and each digit is a coefficient. Substituting a large number for the variable so that the coefficients line up as digits is called **Kronecker substitution**.
@@ -168,7 +168,21 @@ The recipe "write a generating function → substitute $x = 1/B$ → extract a d
 F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod 2^{n+1}
 ```
 
-(checked numerically for $0 \le n < 150$). In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
+for every $n \ge 0$. Proof: put $B = 2^{n+1}$. Since $1/B$ lies inside the radius of convergence of the generating function,
+
+```math
+\frac{B^{n+1}}{B^2 - B - 1} = \sum_{k \ge 0} F_k\,B^{n-k} .
+```
+
+The part with $k \le n$ is an integer, and its remainder modulo $B$ is $F_n$ because $F_n < B$. For $k \ge 2$ we have $F_k \le 2^{k-2}$, so for $n \ge 1$ the part with $k > n$ is positive and at most
+
+```math
+\sum_{j \ge 1} \frac{2^{n+j-2}}{2^{(n+1)j}} = \frac{1}{4\,(1 - 2^{-n})} \le \frac{1}{2} .
+```
+
+Hence the floor is the part with $k \le n$. For $n = 0$ the left side is $2/1 = 2$, and $2 \bmod 2 = 0 = F_0$.
+
+In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
 
 ### 3.2 A whole row of the triangle from one division
 Written in base $B$, the ceiling has not only $C_n$ as its last digit: **all** its digits are the entries $T(n,0), \dots, T(n,n)$ of Catalan's triangle. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).

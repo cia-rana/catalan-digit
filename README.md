@@ -12,11 +12,11 @@ In OEIS notation:
 
     a(n) = ceiling(4^((n+1)*(2*n+1)) * (4^(n+1)-2) / (4^(n+1)-1)^(n+2)) mod 4^(n+1)
 
-Here $C_n = \frac{1}{n+1}\binom{2n}{n}$. The formula uses a fixed number of elementary operations: no factorial, no sum, no recurrence.
+Here $C_n = \binom{2n}{n}/(n+1)$. The formula uses a fixed number of elementary operations: no factorial, no sum, no recurrence.
 
 ## Why it works
 
-Expand $\dfrac{1-2x}{(1-x)^{n+2}}$ as a power series. The coefficients of $x^0, \dots, x^n$ are row $n$ of Catalan's triangle ([A009766](https://oeis.org/A009766)), and the coefficient of $x^n$ is $C_n$. Substituting $x = 1/B$ with $B = 4^{n+1}$ lines these coefficients up as base $B$ digits. The next term is zero, and the terms after it are negative and add up to more than $-1$, so taking the ceiling removes them, and $C_n$ is the last digit.
+Expand $(1-2x)/(1-x)^{n+2}$ as a power series. The coefficients of $x^0, \dots, x^n$ are row $n$ of Catalan's triangle ([A009766](https://oeis.org/A009766)), and the coefficient of $x^n$ is $C_n$. Substituting $x = 1/B$ with $B = 4^{n+1}$ lines these coefficients up as base $B$ digits. The next term is zero, and the terms after it are negative and add up to more than $-1$, so taking the ceiling removes them, and $C_n$ is the last digit.
 
 Example ($n = 3$, $B = 256$): the value inside the ceiling is $16975108.9997\ldots$, and $16975109 = 1\cdot 256^3 + 3\cdot 256^2 + 5\cdot 256 + 5$. The digits $1, 3, 5, 5$ are row 3 of Catalan's triangle, and the last one is $C_3 = 5$.
 

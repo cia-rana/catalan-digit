@@ -24,11 +24,11 @@ Lean 4 + Mathlib で形式化した証明（[`CatalanDigit.lean`](../lean/Catala
 > \;=\; \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B .
 > ```
 >
-> ここで $C_n = \frac{1}{n+1}\binom{2n}{n}$ はカタラン数（[OEIS A000108](https://oeis.org/A000108)）です．
+> ここで $C_n = \binom{2n}{n}/(n+1)$ はカタラン数（[OEIS A000108](https://oeis.org/A000108)）です．
 >
 > Lean: [`catalan_eq_ceil_mod`](../lean/CatalanDigit.lean#L381-L392)
 
-**考え方．** $\dfrac{1-2x}{(1-x)^{n+2}} = \sum_{k \ge 0} d_k x^k$ とべき級数に展開し， $x = 1/B$ を代入して $B^n$ を掛けます．
+**考え方．** $(1-2x)/(1-x)^{n+2} = \sum_{k \ge 0} d_k x^k$ とべき級数に展開し， $x = 1/B$ を代入して $B^n$ を掛けます．
 
 ```math
 \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} = \sum_{k=0}^{\infty} d_k B^{\,n-k} .
@@ -93,7 +93,7 @@ $n$ を固定し，次の係数を定めます．
 c_m = \binom{m+n+1}{n+1},\qquad d_0 = c_0 = 1,\qquad d_{m+1} = c_{m+1} - 2c_m .
 ```
 
-$c_m$ は $\dfrac{1}{(1-x)^{n+2}}$ の， $d_m$ は $\dfrac{1-2x}{(1-x)^{n+2}}$ の $x^m$ の係数です（第 2 節）．たとえば $n = 3$ のとき
+$c_m$ は $1/(1-x)^{n+2}$ の， $d_m$ は $(1-2x)/(1-x)^{n+2}$ の $x^m$ の係数です（第 2 節）．たとえば $n = 3$ のとき
 
 ```math
 (c_0, c_1, c_2, \dots) = (1, 5, 15, 35, 70, 126, 210, \dots), \qquad (d_0, d_1, d_2, \dots) = (1, 3, 5, 5, 0, -14, -42, \dots)
@@ -143,7 +143,7 @@ d_n = C_n .
 d_n = \binom{2n}{n} - \binom{2n}{n+1}
 ```
 
-です． $(n+1)\binom{2n}{n+1} = n\binom{2n}{n}$ なので， $(n+1) d_n = (n+1)\binom{2n}{n} - n\binom{2n}{n} = \binom{2n}{n}$ ，すなわち $d_n = \frac{1}{n+1}\binom{2n}{n} = C_n$ です． ∎
+です． $(n+1)\binom{2n}{n+1} = n\binom{2n}{n}$ なので， $(n+1) d_n = (n+1)\binom{2n}{n} - n\binom{2n}{n} = \binom{2n}{n}$ ，すなわち $d_n = \binom{2n}{n}/(n+1) = C_n$ です． ∎
 
 （Lean: [`d_n_eq_catalan`](../lean/CatalanDigit.lean#L145-L162)）
 
@@ -426,7 +426,7 @@ $0 \le d_k < B$ なので，等式 $\lceil V \rceil = \sum_{k=0}^{n} d_k B^{n-k}
 
 ## 7. 中心二項係数
 
-同じ方法は，級数 $\dfrac{1}{(1-x)^{n+1}} = \sum_{k \ge 0} \binom{n+k}{k} x^k$ にも使えます．この級数の係数はすべて正なので，末尾も正になります．そのため，切り上げの代わりに切り捨てを使います．
+同じ方法は，級数 $1/(1-x)^{n+1} = \sum_{k \ge 0} \binom{n+k}{k} x^k$ にも使えます．この級数の係数はすべて正なので，末尾も正になります．そのため，切り上げの代わりに切り捨てを使います．
 
 > **定理 4（中心二項係数）．** $n \ge 0$ とし， $B \ge 2$ を整数とします．このとき
 >

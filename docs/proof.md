@@ -24,11 +24,11 @@ This is a written-out version of the proof formalized in Lean 4 + Mathlib ([`Cat
 > \;=\; \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B ,
 > ```
 >
-> where $C_n = \frac{1}{n+1}\binom{2n}{n}$ is the $n$-th Catalan number ([OEIS A000108](https://oeis.org/A000108)).
+> where $C_n = \binom{2n}{n}/(n+1)$ is the $n$-th Catalan number ([OEIS A000108](https://oeis.org/A000108)).
 >
 > Lean: [`catalan_eq_ceil_mod`](../lean/CatalanDigit.lean#L381-L392)
 
-**The idea.** Expand $\dfrac{1-2x}{(1-x)^{n+2}} = \sum_{k \ge 0} d_k x^k$ as a power series, substitute $x = 1/B$ and multiply by $B^n$:
+**The idea.** Expand $(1-2x)/(1-x)^{n+2} = \sum_{k \ge 0} d_k x^k$ as a power series, substitute $x = 1/B$ and multiply by $B^n$:
 
 ```math
 \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} = \sum_{k=0}^{\infty} d_k B^{\,n-k} .
@@ -93,7 +93,7 @@ Fix $n$ and define
 c_m = \binom{m+n+1}{n+1},\qquad d_0 = c_0 = 1,\qquad d_{m+1} = c_{m+1} - 2c_m .
 ```
 
-Here $c_m$ is the coefficient of $x^m$ in $\dfrac{1}{(1-x)^{n+2}}$, and $d_m$ is the coefficient of $x^m$ in $\dfrac{1-2x}{(1-x)^{n+2}}$ (see Section 2).
+Here $c_m$ is the coefficient of $x^m$ in $1/(1-x)^{n+2}$, and $d_m$ is the coefficient of $x^m$ in $(1-2x)/(1-x)^{n+2}$ (see Section 2).
 
 For example, for $n = 3$,
 
@@ -145,7 +145,7 @@ d_n = C_n .
 d_n = \binom{2n}{n} - \binom{2n}{n+1}.
 ```
 
-Since $(n+1)\binom{2n}{n+1} = n\binom{2n}{n}$, we get $(n+1)  d_n = (n+1)\binom{2n}{n} - n\binom{2n}{n} = \binom{2n}{n}$, that is, $d_n = \frac{1}{n+1}\binom{2n}{n} = C_n$. ∎
+Since $(n+1)\binom{2n}{n+1} = n\binom{2n}{n}$, we get $(n+1)  d_n = (n+1)\binom{2n}{n} - n\binom{2n}{n} = \binom{2n}{n}$, that is, $d_n = \binom{2n}{n}/(n+1) = C_n$. ∎
 
 Lean: [`d_n_eq_catalan`](../lean/CatalanDigit.lean#L145-L162)
 
@@ -444,7 +444,7 @@ Since $0 \le d_k < B$, the equality $\lceil V \rceil = \sum_{k=0}^{n} d_k B^{n-k
 
 ## 7. The central binomial coefficients
 
-The same method applies to the series $\dfrac{1}{(1-x)^{n+1}} = \sum_{k \ge 0} \binom{n+k}{k} x^k$. Its coefficients are all positive, so the tail is positive, and a floor is taken instead of a ceiling.
+The same method applies to the series $1/(1-x)^{n+1} = \sum_{k \ge 0} \binom{n+k}{k} x^k$. Its coefficients are all positive, so the tail is positive, and a floor is taken instead of a ceiling.
 
 > **Theorem 4 (central binomial coefficients).** Let $n \ge 0$ and let $B \ge 2$ be an integer. Then
 >
