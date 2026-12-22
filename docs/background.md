@@ -71,7 +71,7 @@ which uses only the listed operations. Here too every subtraction has a positive
 ### 2.1 Generating functions and coefficient extraction
 A generating function packs a sequence $a_0, a_1, \dots$ into a single function $f(x) = \sum a_k x^k$. If we can evaluate $f$ as a *number* and still recover $a_k$ from that number, the sequence is given by a single expression.
 
-### 2.2 Ballot numbers and the reflection principle
+### 2.2 Catalan's triangle (ballot numbers) and the reflection principle
 Writing $1-2x = (1-x) - x$,
 
 ```math
@@ -84,7 +84,7 @@ so the coefficient of $x^k$ is
 T(n,k) = \binom{n+k}{k} - \binom{n+k}{k-1} = \binom{n+k}{k}\frac{n+1-k}{n+1} .
 ```
 
-For $k \le n$ these are the ballot numbers (A009766, Catalan's triangle): the number of lattice paths with $n$ steps up and $k$ steps right that do not cross the diagonal. The difference is exactly André's **reflection principle**: count the paths that cross the diagonal by reflecting them, and subtract.
+For $k \le n$ these are the entries of Catalan's triangle (A009766), also called ballot numbers: the number of lattice paths with $n$ steps up and $k$ steps right that do not cross the diagonal. The difference is exactly André's **reflection principle**: count the paths that cross the diagonal by reflecting them, and subtract.
 
 For $k = n$ we get $T(n,n) = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classical derivation of the Catalan numbers.
 
@@ -171,7 +171,7 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 (checked numerically for $0 \le n < 150$). In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
 
 ### 3.2 A whole row of the triangle from one division
-Written in base $B$, the ceiling has not only $C_n$ as its last digit: **all** its digits are the ballot numbers $T(n,0), \dots, T(n,n)$. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
+Written in base $B$, the ceiling has not only $C_n$ as its last digit: **all** its digits are the entries $T(n,0), \dots, T(n,n)$ of Catalan's triangle. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
 
 ### 3.3 Computer algebra: polynomial multiplication via integer multiplication
 Kronecker substitution is used in practice. Polynomials are converted to integers by evaluating them at a large base, multiplied with a fast big-integer multiplication (such as GMP's), and the digits of the product are read back as coefficients. Computer algebra libraries such as FLINT have polynomial multiplication routines of this kind (see also Harvey 2009).
@@ -201,8 +201,8 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 
 | Aspect | Content |
 | --- | --- |
-| Combinatorics | The Catalan number is the ballot number $T(n,n)$; by reflection, $\binom{2n}{n} - \binom{2n}{n+1}$ |
-| Generating function | Row $n$ of the ballot numbers is given by the coefficients of $(1-2x)/(1-x)^{n+2}$ |
+| Combinatorics | The Catalan number is the entry $T(n,n)$ of Catalan's triangle (a ballot number); by reflection, $\binom{2n}{n} - \binom{2n}{n+1}$ |
+| Generating function | Row $n$ of Catalan's triangle is given by the coefficients of $(1-2x)/(1-x)^{n+2}$ |
 | Digit extraction | Kronecker substitution $x = 1/B$, $B = 4^{n+1}$ |
 | The tail | The tail lies in $(-1, 0]$, hence the ceiling |
 | Context | Representation of sequences by arithmetic terms (Mazzanti; Prunescu, Sauras-Altuzarra, Shunia) |
@@ -212,7 +212,7 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 
 ## 6. References
 
-- OEIS: [A000108](https://oeis.org/A000108) (Catalan numbers), [A000984](https://oeis.org/A000984) (central binomial coefficients), [A009766](https://oeis.org/A009766) (ballot numbers / Catalan's triangle).
+- OEIS: [A000108](https://oeis.org/A000108) (Catalan numbers), [A000984](https://oeis.org/A000984) (central binomial coefficients), [A009766](https://oeis.org/A009766) (Catalan's triangle; its entries are also called ballot numbers).
 - D. André, "Solution directe du problème résolu par M. Bertrand", *C. R. Acad. Sci. Paris* 105 (1887), 436–437. (Reflection principle.)
 - L. Kronecker, "Grundzüge einer arithmetischen Theorie der algebraischen Grössen", *J. reine angew. Math.* 92 (1882), 1–122. (Usually cited as the origin of the name "Kronecker substitution".)
 - J. Robinson, "Existential definability in arithmetic", *Trans. Amer. Math. Soc.* 72 (1952), 437–449.
