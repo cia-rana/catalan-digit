@@ -210,7 +210,7 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 ## 4. Limits and caveats
 
 - **It is not an efficient way to compute**: the numbers in the formula have about $4n^2$ bits ($4^{(n+1)(2n+1)}$), while $C_n$ itself has about $2n$ bits. To compute Catalan numbers, $\binom{2n}{n}/(n+1)$ or a recurrence is far faster. The value of the formula is its **form** (a fixed number of basic operations), not its speed.
-- **The ceiling of a real number**: the formula contains a real division, but it can be evaluated exactly with integer division (the denominator is a positive integer, so $\lceil a/b \rceil = -\lfloor -a/b \rfloor$). Floating-point arithmetic does not have enough digits and gives wrong results.
+- **It cannot be evaluated in floating point**: the division in the formula is a division of positive integers. With the rewriting $\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$ of §1.4 it can be evaluated exactly using integer operations only. In double-precision floating point, on the other hand, the result is correct for $n \le 4$ but is $0$ for $n = 5$, where the correct value is $C_5 = 42$ (for $n = 5$ the numerator has 144 bits, far more than the 53 bits that double precision represents exactly).
 
 ---
 
@@ -219,9 +219,10 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 | Aspect | Content |
 | --- | --- |
 | Combinatorics | The Catalan number is the entry $T(n,n)$ of Catalan's triangle (a ballot number); by reflection, $\binom{2n}{n} - \binom{2n}{n+1}$ |
-| Generating function | Row $n$ of Catalan's triangle is given by the coefficients of $(1-2x)/(1-x)^{n+2}$ |
+| Generating function | Row $n$ of Catalan's triangle is given by the coefficients of $x^0, \dots, x^n$ in $(1-2x)/(1-x)^{n+2}$ |
 | Digit extraction | Kronecker substitution $x = 1/B$, $B = 4^{n+1}$ |
 | The tail | The tail lies in $(-1, 0]$, hence the ceiling |
+| The base | For $B \ge 3$ and $(n, B) \ne (2, 3)$, the formula holds exactly when $C_n < B$ |
 | Context | Representation of sequences by arithmetic terms (Mazzanti; Prunescu, Sauras-Altuzarra, Shunia) |
 | Applications | Other sequences, whole rows of the triangle, computer algebra, the MRDP theorem, a template for formal proofs |
 
