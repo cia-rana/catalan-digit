@@ -157,18 +157,21 @@ For the formula for the central binomial coefficients the situation is similar: 
 
 ## 3. Applications of the method
 
-### 3.1 Arithmetic terms for other sequences
-The recipe "write a generating function → substitute $x = 1/B$ → extract a digit" works almost unchanged whenever the generating function is rational or of the form $(1-x)^{-m}$.
+### 3.1 Other sequences
+The recipe "write a polynomial or power series whose coefficients are the sequence → substitute a large base → extract a digit" is not special to the Catalan numbers. Two conditions are needed: the coefficient to be extracted lies between $0$ and $B - 1$, and the sum of the terms after it (the tail) has a constant sign and absolute value less than $1$.
 
-- **Binomial coefficients**: the identity in §1.2.
-- **Central binomial coefficients**: the formula in §1.3 (A000984).
-- **Fibonacci numbers**: from $x/(1-x-x^2)$,
+- **Binomial coefficients** (§1.2): substitute $x = B$ into the polynomial $(1+x)^n$.
+- **Central binomial coefficients** (§1.3, A000984): substitute $x = 1/B$ into the power series $1/(1-x)^{n+1}$. The tail is positive, so we round down.
+- **Catalan numbers**: substitute $x = 1/B$ into the power series $(1-2x)/(1-x)^{n+2}$. The tail is negative, so we round up.
+- **Fibonacci numbers**: substitute $x = 1/B$ into the power series $x/(1-x-x^2)$. The tail is positive, so we round down.
+
+For the Fibonacci numbers the resulting formula is, for every $n \ge 0$,
 
 ```math
 F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod 2^{n+1}
 ```
 
-for every $n \ge 0$. Proof: put $B = 2^{n+1}$. Since $1/B$ lies inside the radius of convergence of the generating function,
+Proof: put $B = 2^{n+1}$. Since $1/B$ lies inside the radius of convergence of the generating function,
 
 ```math
 \frac{B^{n+1}}{B^2 - B - 1} = \sum_{k \ge 0} F_k\,B^{n-k} .
@@ -182,10 +185,10 @@ The part with $k \le n$ is an integer, and its remainder modulo $B$ is $F_n$ bec
 
 Hence the floor is the part with $k \le n$. For $n = 0$ the left side is $2/1 = 2$, and $2 \bmod 2 = 0 = F_0$.
 
-In general, sequences satisfying a linear recurrence with constant coefficients (C-recursive sequences) can be handled the same way; see Shunia (2024) and the papers of Prunescu and coauthors.
+Representing integer sequences that satisfy a linear recurrence with constant coefficients (C-recursive sequences) by arithmetic terms is treated in general by Prunescu and Sauras-Altuzarra (2024, arXiv:2405.04083). Shunia (2024) also derives formulas for such sequences by Kronecker substitution.
 
 ### 3.2 A whole row of the triangle from one division
-Written in base $B$, the ceiling has not only $C_n$ as its last digit: **all** its digits are the entries $T(n,0), \dots, T(n,n)$ of Catalan's triangle. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
+In the formula for the Catalan numbers, the integer before the $\bmod$ (the ceiling), written in base $B$, has not only $C_n$ as its last digit: **all** its digits are the entries $T(n,0), \dots, T(n,n)$ of Catalan's triangle. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
 
 ### 3.3 Computer algebra: polynomial multiplication via integer multiplication
 Kronecker substitution is used in practice. Polynomials are converted to integers by evaluating them at a large base, multiplied with a fast big-integer multiplication (such as GMP's), and the digits of the product are read back as coefficients. Computer algebra libraries such as FLINT have polynomial multiplication routines of this kind (see also Harvey 2009).
@@ -194,7 +197,7 @@ Kronecker substitution is used in practice. Polynomials are converted to integer
 As mentioned in §1.2, reading binomial coefficients as digits is one of the ingredients of the negative solution of Hilbert's tenth problem (the MRDP theorem). Expressing "this quantity appears as a particular digit of a large number" by equations lets one describe quantities such as binomial coefficients and factorials by exponential Diophantine equations.
 
 ### 3.5 Formal proof: a template for formulas of the same type
-The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following steps, which can be reused for formulas like those in §3.1.
+The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following steps. A formula of the same type, whose generating function has a denominator of the form $(1-x)^m$, can be proved in the same way.
 
 1. Write the coefficients in closed form, and prove lemmas about their range and about the sign and size of the tail.
 2. Express the value as a series using Mathlib's negative binomial series (`hasSum_choose_mul_geometric_of_norm_lt_one`).
@@ -237,6 +240,7 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 - J. M. Shunia, "Polynomial quotient rings and Kronecker substitution for deriving combinatorial identities", [arXiv:2404.00332](https://arxiv.org/abs/2404.00332) (2024).
 - J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (version 12, 2025; first version 2023).
 - M. Prunescu, L. Sauras-Altuzarra, "An arithmetic term for the factorial function", *Examples and Counterexamples* 5 (2024), 100136.
+- M. Prunescu, L. Sauras-Altuzarra, "On the representation of C-recursive integer sequences by arithmetic terms", [arXiv:2405.04083](https://arxiv.org/abs/2405.04083) (2024).
 - M. Prunescu, L. Sauras-Altuzarra, J. M. Shunia, "A minimal substitution basis for the Kalmár elementary functions", [arXiv:2505.23787](https://arxiv.org/abs/2505.23787) (2025).
 
 The bibliographic data was checked in December 2026 (Crossref, arXiv and Math-Net.Ru; for André only secondary sources). I have not read the older sources (André, Kronecker, Robinson, Matiyasevich, Mazzanti) directly; what is said about their content relies on secondary sources.

@@ -157,18 +157,21 @@ C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\
 
 ## 3. 手法の応用
 
-### 3.1 ほかの数列の算術項
-「母関数を書く → $x = 1/B$ を代入する → 桁を取り出す」という手順は，母関数が有理関数であるか， $(1-x)^{-m}$ の形をしている数列であれば，ほとんどそのまま使える．
+### 3.1 ほかの数列への適用
+「数列を係数にもつ多項式やべき級数を書く → 大きな基数を代入する → 桁を取り出す」という手順は，カタラン数以外にも使える．必要な条件は 2 つである．取り出す係数が $0$ 以上 $B$ 未満であること．そして，それより後ろの項の和（末尾）の符号が一定で，絶対値が $1$ より小さいこと．
 
-- **二項係数**：§1.2 の式．
-- **中心二項係数**：§1.3 の式（A000984）．
-- **フィボナッチ数**： $x/(1-x-x^2)$ を使うと，
+- **二項係数**（§1.2）：多項式 $(1+x)^n$ に $x = B$ を代入する．
+- **中心二項係数**（§1.3，A000984）：べき級数 $1/(1-x)^{n+1}$ に $x = 1/B$ を代入する．末尾は正なので，切り捨てる．
+- **カタラン数**：べき級数 $(1-2x)/(1-x)^{n+2}$ に $x = 1/B$ を代入する．末尾は負なので，切り上げる．
+- **フィボナッチ数**：べき級数 $x/(1-x-x^2)$ に $x = 1/B$ を代入する．末尾は正なので，切り捨てる．
+
+フィボナッチ数の場合に得られる式は，すべての $n \ge 0$ について
 
 ```math
 F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod 2^{n+1}
 ```
 
-がすべての $n \ge 0$ で成り立つ．証明は次のとおり． $B = 2^{n+1}$ とおくと， $1/B$ は母関数の収束半径の内側にあるので，
+である．証明は次のとおり． $B = 2^{n+1}$ とおくと， $1/B$ は母関数の収束半径の内側にあるので，
 
 ```math
 \frac{B^{n+1}}{B^2 - B - 1} = \sum_{k \ge 0} F_k\,B^{n-k}
@@ -182,10 +185,10 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 
 以下である．したがって，切り捨てると $k \le n$ の部分だけが残る． $n = 0$ のときは，左辺が $2/1 = 2$ で， $2 \bmod 2 = 0 = F_0$ である．
 
-一般に，定数係数の線形漸化式を満たす数列（C-recursive な数列）は，同じ方法で扱える．Shunia（2024）や，Prunescu らの論文を参照．
+定数係数の線形漸化式を満たす整数列（C-recursive な数列）を算術項で表すことは，Prunescu と Sauras-Altuzarra（2024，arXiv:2405.04083）が一般的に扱っている．Shunia（2024）も，クロネッカー置換を使ってこの種の数列の式を導いている．
 
 ### 3.2 1 回の割り算で三角形の 1 行を求める
-切り上げた値を $B$ 進法で書くと，最後の桁が $C_n$ になるだけでなく，**すべての桁**がカタラン三角形の成分 $T(n,0), \dots, T(n,n)$ になる．たとえば $n = 4$ のとき，桁は $1, 4, 9, 14, 14$ で，A009766 の第 4 行に一致する．つまり，多倍長整数の割り算 1 回で，カタラン三角形の 1 行全体が得られる．これは，式が成り立つすべての基数で成り立つ（[proof.ja.md](proof.ja.md) の命題 6）．同じように，中心二項係数の式では，桁が $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ）になる．これは，パスカルの三角形を斜めにたどった列である（命題 7）．
+カタラン数の式で， $\bmod$ を取る前の整数（切り上げた値）を $B$ 進法で書くと，最後の桁が $C_n$ になるだけでなく，**すべての桁**がカタラン三角形の成分 $T(n,0), \dots, T(n,n)$ になる．たとえば $n = 4$ のとき，桁は $1, 4, 9, 14, 14$ で，A009766 の第 4 行に一致する．つまり，多倍長整数の割り算 1 回で，カタラン三角形の 1 行全体が得られる．これは，式が成り立つすべての基数で成り立つ（[proof.ja.md](proof.ja.md) の命題 6）．同じように，中心二項係数の式では，桁が $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ）になる．これは，パスカルの三角形を斜めにたどった列である（命題 7）．
 
 ### 3.3 計算機代数：多項式の掛け算を整数の掛け算にする
 クロネッカー置換は，実際の計算でも使われている．多項式に大きな基数を代入して整数に変換し，高速な多倍長整数の掛け算（GMP など）で積を求めてから，その桁を係数として読み戻す．FLINT などの計算機代数ライブラリには，この方法で多項式の積を計算する関数がある（Harvey 2009 も参照）．
@@ -194,7 +197,7 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 §1.2 で述べたとおり，二項係数を桁として読む方法は，ヒルベルトの第 10 問題の否定的解決（MRDP 定理）で使われている．「ある量が，大きな数の特定の桁として現れる」ことを方程式で表すと，二項係数や階乗のような量を，指数ディオファントス方程式で記述できる．
 
 ### 3.5 形式証明：同じ種類の式を証明するためのひな形
-[CatalanDigit.lean](../lean/CatalanDigit.lean) の証明は，次の手順からなる．この手順は，§3.1 のような式を Lean で証明するときにも，そのまま使える．
+[CatalanDigit.lean](../lean/CatalanDigit.lean) の証明は，次の手順からなる．母関数の分母が $(1-x)^m$ の形をしている同じ種類の式であれば，同じ手順で証明できる．
 
 1. 係数を閉じた式で書き，係数の範囲（ $0 \le a_k < B$ ）と，末尾の符号と大きさについての補題を証明する．
 2. Mathlib の負の二項級数（`hasSum_choose_mul_geometric_of_norm_lt_one`）で，値を級数として表す．
@@ -237,6 +240,7 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 - J. M. Shunia, "Polynomial quotient rings and Kronecker substitution for deriving combinatorial identities", [arXiv:2404.00332](https://arxiv.org/abs/2404.00332) (2024)．
 - J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (第 12 版，2025．初版は 2023)．
 - M. Prunescu, L. Sauras-Altuzarra, "An arithmetic term for the factorial function", *Examples and Counterexamples* 5 (2024), 100136．
+- M. Prunescu, L. Sauras-Altuzarra, "On the representation of C-recursive integer sequences by arithmetic terms", [arXiv:2405.04083](https://arxiv.org/abs/2405.04083) (2024)．
 - M. Prunescu, L. Sauras-Altuzarra, J. M. Shunia, "A minimal substitution basis for the Kalmár elementary functions", [arXiv:2505.23787](https://arxiv.org/abs/2505.23787) (2025)．
 
 書誌情報は 2026 年 12 月に確認した（Crossref，arXiv，Math-Net.Ru による．André については二次的な資料のみ）．古い文献（André，Kronecker，Robinson，Matiyasevich，Mazzanti）の本文は直接読んでおらず，その内容についての説明は二次的な資料にもとづく．
