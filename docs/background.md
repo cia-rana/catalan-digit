@@ -72,7 +72,7 @@ which uses only the listed operations. Here too every subtraction has a positive
 A generating function packs a sequence $a_0, a_1, \dots$ into a single function $f(x) = \sum a_k x^k$. If we can evaluate $f$ as a *number* and still recover $a_k$ from that number, the sequence is given by a single expression.
 
 ### 2.2 Catalan's triangle (ballot numbers) and the reflection principle
-Writing $1-2x = (1-x) - x$,
+The generating function used in the Catalan formula is $(1-2x)/(1-x)^{n+2}$. Writing $1-2x = (1-x) - x$,
 
 ```math
 \frac{1-2x}{(1-x)^{n+2}} = \frac{1}{(1-x)^{n+1}} - \frac{x}{(1-x)^{n+2}} ,
@@ -86,72 +86,70 @@ T(n,k) = \binom{n+k}{k} - \binom{n+k}{k-1} = \binom{n+k}{k}\frac{n+1-k}{n+1} .
 
 For $k \le n$ these are the entries of Catalan's triangle (A009766), also called ballot numbers: the number of lattice paths with $n$ steps up and $k$ steps right that do not cross the diagonal. The difference is exactly André's **reflection principle**: count the paths that cross the diagonal by reflecting them, and subtract.
 
-For $k = n$ we get $T(n,n) = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classical derivation of the Catalan numbers.
+For $k = n$ we get $T(n,n) = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classical derivation of the Catalan numbers. Moreover $T(n, n+1) = 0$, and $T(n,k) < 0$ for $k \ge n+2$.
 
 ### 2.3 Kronecker substitution: put $x = 1/B$ and read digits
-Substituting $x = 1/B$ in a power series and multiplying by $B^{m}$ gives
+Substituting $x = 1/B$ in a power series $f(x) = \sum_k a_k x^k$ and multiplying by $B^{m}$ gives
 
 ```math
 B^{m} f\!\left(\frac{1}{B}\right) = \sum_k a_k B^{m-k} .
 ```
 
-If $0 \le a_k < B$, this is a base $B$ expansion, and each digit is a coefficient. Substituting a large number for the variable so that the coefficients line up as digits is called **Kronecker substitution**.
+If $0 \le a_k < B$, this is a base $B$ expansion, and each digit is a coefficient. Substituting a large number $B$ for the variable of a polynomial, so that the coefficients line up as digits, is called **Kronecker substitution**. Here the same is done with $1/B$ in a power series.
 
 A power series has infinitely many terms, so two things are needed.
 
-1. **No carries**: the coefficients we want must lie in $[0, B)$.
-2. **The tail does not disturb the digits**: the sum of the terms after the "decimal point" must be small enough not to change the integer part.
+1. **No carries**: the coefficients we want must all lie between $0$ and $B - 1$.
+2. **The tail can be rounded away**: the sum of the terms with negative powers of $B$ (the tail) must have a constant sign and absolute value less than $1$.
 
 ### 2.4 Floor or ceiling: decided by the sign of the tail
 Let $T$ be the sum of the tail and $N$ the integer we want; the value is $N + T$.
 
-- If $0 \le T < 1$, then $\lfloor N+T \rfloor = N$: use **floor** (the formula for the central binomial coefficients; all coefficients are positive).
-- If $-1 < T \le 0$, then $\lceil N+T \rceil = N$: use **ceiling** (the Catalan formula; the coefficients with $k \ge n+2$ are negative).
-
-For $B \ge 5$ the proof shows $-C_{n+1}/(B(B-4)) \le T \le 0$. Only $-1 < T \le 0$ is needed. For $B = 4^{n+1}$ with $n \ge 1$ the lower bound is at least $-1/(B-4)$, which is tiny. (For $n = 0$ the base is $4$, the bound does not apply, and the tail is $-1/9$ by direct computation.)
+- If $0 \le T < 1$, then $\lfloor N+T \rfloor = N$: use **floor** (the formula for the central binomial coefficients; the coefficients of the tail are all positive).
+- If $-1 < T \le 0$, then $\lceil N+T \rceil = N$: use **ceiling** (the Catalan formula; by §2.2 the coefficients of the tail are zero or negative).
 
 ### 2.5 The choice of the base $B = 4^{n+1}$
 The base has two jobs.
 
 - **The last digit fits**: $C_n \le \binom{2n}{n} \le 4^n < B$.
-- **The tail is small**: the first negative coefficient is $-C_{n+1}$ and the following ones grow by a factor of at most $4$, so for $B \ge 5$ a geometric series keeps the tail above $-C_{n+1}/(B(B-4))$, which is tiny for this base when $n \ge 1$.
+- **The tail is greater than $-1$**: by the estimate below.
 
-Smaller bases also work.
+The first nonzero coefficient of the tail is $T(n, n+2) = -C_{n+1}$, and the absolute values of the following ones grow by a factor of at most $4$ at each step. So for $B \ge 5$, comparison with a geometric series gives
 
-| Base | Result |
-| --- | --- |
-| $2^{2n-1}$ | fails for $n = 1$, where the base is $2$; holds for all $n \ge 2$ |
-| $2^{2n} = 4^n$ | holds for all $n \ge 1$ (proved: §2.6 and Lean `catalan_eq_ceil_mod_four_pow`) |
-| $4^{n+1}$ (the formula in A000108) | holds for all $n \ge 0$ (proved in Lean) |
-| any integer $B \ge 3$ | holds exactly when $B > C_n$, except for $(n, B) = (2, 3)$ (§2.6) |
+```math
+-\frac{C_{n+1}}{B(B-4)} \le T \le 0 .
+```
 
-The base $4^{n+1}$ was chosen because it includes $n = 0$ and makes the tail estimate short.
+For $B = 4^{n+1}$ with $n \ge 1$ we have $C_{n+1} \le 4^{n+1} = B$, hence $T \ge -1/(B-4) \ge -1/12$. For $n = 0$ the base is $4$ and the estimate does not apply; a direct computation gives $T = -1/9$.
+
+The base $4^{n+1}$ was chosen because it includes $n = 0$ and makes the tail estimate short. Smaller bases also work (§2.6).
 
 ### 2.6 Which bases work
-
 The two jobs of the base turn out to be one. For an integer $B \ge 3$, apart from the single case $(n, B) = (2, 3)$,
 
 ```math
 C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\Longleftrightarrow\qquad C_n < B .
 ```
 
-So the smallest base is $C_n + 1$ for $n \ge 3$ (and $3, 3, 4$ for $n = 0, 1, 2$).
+For $B = 2$ the value inside the ceiling is $0$, so the formula fails. Hence the smallest base is $C_n + 1$ for $n \ge 3$ (and $3, 3, 4$ for $n = 0, 1, 2$).
 
-**Why.** A remainder mod $B$ is smaller than $B$, so $C_n < B$ is necessary. Conversely, for $B \ge 5$ the tail satisfies
+**Why.** A remainder modulo $B$ is smaller than $B$, so $C_n < B$ is necessary. Conversely, if $C_n < B$ and $B \ge 8$, then $C_{n+1} \le 4C_n \le 4(B-1) < B(B-4)$, so $T > -1$ by the estimate of §2.5, and the ceiling removes the tail. The bases $3 \le B \le 7$ force $n \le 3$ and are checked one by one; the only failure is $(2, 3)$, where $T = -29/16$. The full proof is in [proof.md](proof.md), Sections 3–5.
 
-```math
-0 \;\ge\; T \;\ge\; -\frac{C_{n+1}}{B(B-4)} ,
-```
+**Particular bases.** For bases given by an expression in $n$, the equivalence gives the following.
 
-because its first coefficient is exactly $-C_{n+1}$ and consecutive coefficients grow by a factor of at most $4$. If $C_n < B$ and $B \ge 8$, then $C_{n+1} \le 4C_n \le 4(B-1) < B(B-4)$, so $T > -1$ and the ceiling removes the tail. The bases $3 \le B \le 7$ force $n \le 3$ and are checked one by one; the only failure is $(2, 3)$, where $T = -1.8125$. The full proof is in [proof.md](proof.md), Sections 3–5.
+| Base | Result |
+| --- | --- |
+| $4^{n+1}$ (the formula in A000108) | holds for all $n \ge 0$ (`catalan_eq_ceil_mod` in Lean) |
+| $4^n$ | holds for all $n \ge 1$ (`catalan_eq_ceil_mod_four_pow` in Lean) |
+| $2^{2n-1}$ | holds for $n \ge 2$ (from $(n+1)\,C_n \le 4^n$ we get $C_n < 2^{2n-1}$); fails for $n = 1$, where the base is $2$ |
 
-**What this means.** The smallest base $C_n + 1$ is of no use for computing $C_n$, since it presupposes $C_n$. The point is that a base $b(n) \ge 3$ given by an expression in $n$ can be used exactly when $b(n) > C_n$. This explains the table of §2.5: $4^{n+1}$ and $4^n$ (for $n \ge 1$) are larger than $C_n$, and $2^{2n-1}$ fails only at $n = 1$, where it equals $2$ (for $B = 2$ the value inside the ceiling is $0$).
+**What this means.** The smallest base $C_n + 1$ is of no use for computing $C_n$, since it presupposes $C_n$. The point is that a base $b(n) \ge 3$ given by an expression in $n$ can be used exactly when $b(n) > C_n$.
 
-Note that the last digit $d_n = C_n$ is the largest one: $0 \le d_0 \le d_1 \le \dots \le d_n$. So as soon as the last digit fits, all the digits fit, and the whole row of Catalan's triangle can be read off for every base for which the formula holds (Proposition 6 in [proof.md](proof.md); `ceil_digit` in Lean).
+**All the digits.** The last digit $T(n,n) = C_n$ is the largest one: $0 \le T(n,0) \le T(n,1) \le \dots \le T(n,n)$. So as soon as the last digit fits, all the digits fit, and the whole row of Catalan's triangle can be read off for every base for which the formula holds (Proposition 6 in [proof.md](proof.md); `ceil_digit` in Lean).
 
-**The Lean proof.** [CatalanDigit.lean](../lean/CatalanDigit.lean) proves the series argument once, for a base $b \ge 5$ with $C_{n+1} < b(b-4)$ and $C_n < b$ (`catalan_eq_ceil_mod_of_lt`), and then the equivalence above (`catalan_eq_ceil_mod_iff`). The formula in A000108 (`catalan_eq_ceil_mod`) and the base $4^n$ (`catalan_eq_ceil_mod_four_pow`) are special cases.
+**The Lean proof.** [CatalanDigit.lean](../lean/CatalanDigit.lean) proves the series argument once, for a base $b \ge 5$ with $C_{n+1} < b(b-4)$ and $C_n < b$ (`catalan_eq_ceil_mod_of_lt`), and then the equivalence above (`catalan_eq_ceil_mod_iff`).
 
-For the formula for the central binomial coefficients the situation is similar: for an integer $B \ge 2$, the formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, with no exception (proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod_iff`). Here the threshold is not $\binom{2n}{n}$ itself but the first coefficient of the tail, because the tail is positive and of the size of that coefficient divided by $B$.
+**The central binomial coefficients.** For an integer $B \ge 2$, the formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, with no exception (proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod_iff`). Here the threshold is governed not by $\binom{2n}{n}$ but by the first coefficient of the tail, $\binom{2n+1}{n}$: the tail is positive and its first term is $\binom{2n+1}{n}/B$, which must be less than $1$.
 
 ---
 
