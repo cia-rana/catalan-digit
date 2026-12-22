@@ -11,7 +11,7 @@ This is a written-out version of the proof formalized in Lean 4 + Mathlib ([`Cat
 - [3. Bounding the tail](#3-bounding-the-tail)
 - [4. Ceiling and remainder](#4-ceiling-and-remainder)
 - [5. The exact condition on the base](#5-the-exact-condition-on-the-base)
-- [6. The bases $4^{n+1}$ and $4^n$](#6-the-bases-4n1-and-4n)
+- [6. The bases 4ⁿ⁺¹ and 4ⁿ](#6-the-bases-4n1-and-4n)
 - [7. The central binomial coefficients](#7-the-central-binomial-coefficients)
 - [Correspondence with Lean](#correspondence-with-lean)
 
