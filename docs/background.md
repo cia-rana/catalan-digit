@@ -187,7 +187,7 @@ The part with $k \le n$ is an integer, and its remainder modulo $B$ is $F_n$ bec
 
 Hence the floor is the part with $k \le n$. For $n = 0$ the left side is $2/1 = 2$, and $2 \bmod 2 = 0 = F_0$.
 
-Representing integer sequences that satisfy a linear recurrence with constant coefficients (C-recursive sequences) by arithmetic terms is treated in general by Prunescu and Sauras-Altuzarra (2024, arXiv:2405.04083). Shunia (2024) also derives formulas for such sequences by Kronecker substitution.
+Representing integer sequences that satisfy a linear recurrence with constant coefficients (C-recursive sequences) by arithmetic terms is treated in general by Prunescu and Sauras-Altuzarra (2025). Shunia (2024) also derives formulas for such sequences by Kronecker substitution.
 
 ### 3.2 A whole row of the triangle from one division
 In the formula for the Catalan numbers, the integer before the $\bmod$ (the ceiling), written in base $B$, has not only $C_n$ as its last digit: **all** its digits are the entries $T(n,0), \dots, T(n,n)$ of Catalan's triangle. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
@@ -196,7 +196,7 @@ In the formula for the Catalan numbers, the integer before the $\bmod$ (the ceil
 Kronecker substitution is used in practice. Polynomials are converted to integers by evaluating them at a large base, multiplied with a fast big-integer multiplication (such as GMP's), and the digits of the product are read back as coefficients. Computer algebra libraries such as FLINT have polynomial multiplication routines of this kind (see also Harvey 2009).
 
 ### 3.4 Computability: Diophantine equations
-As mentioned in §1.2, reading binomial coefficients as digits is one of the ingredients of the negative solution of Hilbert's tenth problem (the MRDP theorem). Expressing "this quantity appears as a particular digit of a large number" by equations lets one describe quantities such as binomial coefficients and factorials by exponential Diophantine equations.
+As mentioned in §1.2, reading binomial coefficients as digits is one of the ingredients of the negative solution of Hilbert's tenth problem (the MRDP theorem, due to Davis, Putnam and Robinson (1961) and Matiyasevich (1970)). Expressing "this quantity appears as a particular digit of a large number" by equations lets one describe quantities such as binomial coefficients and factorials by exponential Diophantine equations.
 
 ### 3.5 Formal proof: a template for formulas of the same type
 The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following steps. A formula of the same type, whose generating function has a denominator of the form $(1-x)^m$, can be proved in the same way.
@@ -239,11 +239,12 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 - M. Davis, H. Putnam, J. Robinson, "The decision problem for exponential Diophantine equations", *Ann. of Math.* (2) 74 (1961), 425–436.
 - Yu. V. Matiyasevich, "The Diophantineness of enumerable sets" (Russian), *Dokl. Akad. Nauk SSSR* 191 (1970), 279–282.
 - S. Mazzanti, "Plain bases for classes of primitive recursive functions", *Math. Log. Q.* 48 (2002), 93–104.
+- M. Boardman, "The egg-drop numbers", *Math. Mag.* 77 (2004), 368–372.
 - D. Harvey, "Faster polynomial multiplication via multipoint Kronecker substitution", *J. Symbolic Comput.* 44 (2009), 1502–1510. [arXiv:0712.4046](https://arxiv.org/abs/0712.4046)
 - J. M. Shunia, "Polynomial quotient rings and Kronecker substitution for deriving combinatorial identities", [arXiv:2404.00332](https://arxiv.org/abs/2404.00332) (2024).
 - J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (version 12, 2025; first version 2023).
 - M. Prunescu, L. Sauras-Altuzarra, "An arithmetic term for the factorial function", *Examples and Counterexamples* 5 (2024), 100136.
-- M. Prunescu, L. Sauras-Altuzarra, "On the representation of C-recursive integer sequences by arithmetic terms", [arXiv:2405.04083](https://arxiv.org/abs/2405.04083) (2024).
+- M. Prunescu, L. Sauras-Altuzarra, "On the representation of C-recursive integer sequences by arithmetic terms", *J. Difference Equ. Appl.* 31 (2025), 1263–1285. [arXiv:2405.04083](https://arxiv.org/abs/2405.04083)
 - M. Prunescu, L. Sauras-Altuzarra, J. M. Shunia, "A minimal substitution basis for the Kalmár elementary functions", [arXiv:2505.23787](https://arxiv.org/abs/2505.23787) (2025).
 
-The bibliographic data was checked in December 2026 (Crossref, arXiv and Math-Net.Ru; for André only secondary sources). I have not read the older sources (André, Kronecker, Robinson, Matiyasevich, Mazzanti) directly; what is said about their content relies on secondary sources.
+The bibliographic data was checked in December 2026 (Crossref, arXiv and Math-Net.Ru; for André only secondary sources). I have not read the following sources directly, and what is said about their content relies on secondary sources: André, Kronecker, Robinson, Davis–Putnam–Robinson, Matiyasevich, Mazzanti, Boardman. For Robinson, Mazzanti and Boardman I followed the accounts in the papers of Shunia, Sauras-Altuzarra and Prunescu listed above.

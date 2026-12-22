@@ -187,7 +187,7 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 
 以下である．したがって，切り捨てると $k \le n$ の部分だけが残る． $n = 0$ のときは，左辺が $2/1 = 2$ で， $2 \bmod 2 = 0 = F_0$ である．
 
-定数係数の線形漸化式を満たす整数列（C-recursive な数列）を算術項で表すことは，Prunescu と Sauras-Altuzarra（2024，arXiv:2405.04083）が一般的に扱っている．Shunia（2024）も，クロネッカー置換を使ってこの種の数列の式を導いている．
+定数係数の線形漸化式を満たす整数列（C-recursive な数列）を算術項で表すことは，Prunescu と Sauras-Altuzarra（2025）が一般的に扱っている．Shunia（2024）も，クロネッカー置換を使ってこの種の数列の式を導いている．
 
 ### 3.2 1 回の割り算で三角形の 1 行を求める
 カタラン数の式で， $\bmod$ を取る前の整数（切り上げた値）を $B$ 進法で書くと，最後の桁が $C_n$ になるだけでなく，**すべての桁**がカタラン三角形の成分 $T(n,0), \dots, T(n,n)$ になる．たとえば $n = 4$ のとき，桁は $1, 4, 9, 14, 14$ で，A009766 の第 4 行に一致する．つまり，多倍長整数の割り算 1 回で，カタラン三角形の 1 行全体が得られる．これは，式が成り立つすべての基数で成り立つ（[proof.ja.md](proof.ja.md) の命題 6）．同じように，中心二項係数の式では，桁が $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ）になる．これは，パスカルの三角形を斜めにたどった列である（命題 7）．
@@ -196,7 +196,7 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 クロネッカー置換は，実際の計算でも使われている．多項式に大きな基数を代入して整数に変換し，高速な多倍長整数の掛け算（GMP など）で積を求めてから，その桁を係数として読み戻す．FLINT などの計算機代数ライブラリには，この方法で多項式の積を計算する関数がある（Harvey 2009 も参照）．
 
 ### 3.4 計算可能性：ディオファントス方程式
-§1.2 で述べたとおり，二項係数を桁として読む方法は，ヒルベルトの第 10 問題の否定的解決（MRDP 定理）で使われている．「ある量が，大きな数の特定の桁として現れる」ことを方程式で表すと，二項係数や階乗のような量を，指数ディオファントス方程式で記述できる．
+§1.2 で述べたとおり，二項係数を桁として読む方法は，ヒルベルトの第 10 問題の否定的解決（MRDP 定理．Davis，Putnam，Robinson（1961）と Matiyasevich（1970）による）で使われている．「ある量が，大きな数の特定の桁として現れる」ことを方程式で表すと，二項係数や階乗のような量を，指数ディオファントス方程式で記述できる．
 
 ### 3.5 形式証明：同じ種類の式を証明するためのひな形
 [CatalanDigit.lean](../lean/CatalanDigit.lean) の証明は，次の手順からなる．母関数の分母が $(1-x)^m$ の形をしている同じ種類の式であれば，同じ手順で証明できる．
@@ -239,11 +239,12 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 - M. Davis, H. Putnam, J. Robinson, "The decision problem for exponential Diophantine equations", *Ann. of Math.* (2) 74 (1961), 425–436．
 - Yu. V. Matiyasevich, "The Diophantineness of enumerable sets"（ロシア語）, *Dokl. Akad. Nauk SSSR* 191 (1970), 279–282．
 - S. Mazzanti, "Plain bases for classes of primitive recursive functions", *Math. Log. Q.* 48 (2002), 93–104．
+- M. Boardman, "The egg-drop numbers", *Math. Mag.* 77 (2004), 368–372．
 - D. Harvey, "Faster polynomial multiplication via multipoint Kronecker substitution", *J. Symbolic Comput.* 44 (2009), 1502–1510．[arXiv:0712.4046](https://arxiv.org/abs/0712.4046)
 - J. M. Shunia, "Polynomial quotient rings and Kronecker substitution for deriving combinatorial identities", [arXiv:2404.00332](https://arxiv.org/abs/2404.00332) (2024)．
 - J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (第 12 版，2025．初版は 2023)．
 - M. Prunescu, L. Sauras-Altuzarra, "An arithmetic term for the factorial function", *Examples and Counterexamples* 5 (2024), 100136．
-- M. Prunescu, L. Sauras-Altuzarra, "On the representation of C-recursive integer sequences by arithmetic terms", [arXiv:2405.04083](https://arxiv.org/abs/2405.04083) (2024)．
+- M. Prunescu, L. Sauras-Altuzarra, "On the representation of C-recursive integer sequences by arithmetic terms", *J. Difference Equ. Appl.* 31 (2025), 1263–1285．[arXiv:2405.04083](https://arxiv.org/abs/2405.04083)
 - M. Prunescu, L. Sauras-Altuzarra, J. M. Shunia, "A minimal substitution basis for the Kalmár elementary functions", [arXiv:2505.23787](https://arxiv.org/abs/2505.23787) (2025)．
 
-書誌情報は 2026 年 12 月に確認した（Crossref，arXiv，Math-Net.Ru による．André については二次的な資料のみ）．古い文献（André，Kronecker，Robinson，Matiyasevich，Mazzanti）の本文は直接読んでおらず，その内容についての説明は二次的な資料にもとづく．
+書誌情報は 2026 年 12 月に確認した（Crossref，arXiv，Math-Net.Ru による．André については二次的な資料のみ）．次の文献の本文は直接読んでおらず，その内容についての説明は二次的な資料にもとづく：André，Kronecker，Robinson，Davis–Putnam–Robinson，Matiyasevich，Mazzanti，Boardman．Robinson，Mazzanti，Boardman については，上に挙げた Shunia，Sauras-Altuzarra，Prunescu らの論文での説明に従った．
