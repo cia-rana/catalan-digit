@@ -28,7 +28,7 @@ C_n = \left\lceil \frac{4^{(n+1)(2n+1)}\,(4^{n+1}-2)}{(4^{n+1}-1)^{n+2}} \right\
 
 $(B+1)^n = \sum_k \binom{n}{k} B^k$ で，どの係数も $B$ 未満なので， $(B+1)^n$ を $B$ 進法で書くと，各桁が二項係数になる． $B^k$ で割って切り捨て， $B$ で割った余りをとれば， $B^k$ の位の桁を取り出せる．
 
-Shunia と Sauras-Altuzarra によれば，この種の恒等式は Julia Robinson の 1952 年の論文 "Existential definability in arithmetic" にさかのぼる．のちに，ヒルベルトの第 10 問題の解決（MRDP 定理）の中で，「二項係数はディオファントス的である」ことを示すために使われた．
+Shunia と Sauras-Altuzarra（2025）によれば，この種の恒等式は Julia Robinson の 1952 年の論文 "Existential definability in arithmetic" にさかのぼる．のちに，ヒルベルトの第 10 問題の解決（MRDP 定理）の中で，「二項係数はディオファントス的である」ことを示すために使われた．
 
 ### 1.3 中心二項係数の式（A000984）からカタラン数の式へ
 同じ考え方を，**多項式**ではなく**べき級数**に使うと，中心二項係数の式が得られる．
@@ -46,12 +46,12 @@ Shunia と Sauras-Altuzarra によれば，この種の恒等式は Julia Robins
 ### 1.4 位置づけ：算術項と関連する研究
 この節では，この式が研究の流れの中でどこに位置づくかを述べる．式や証明を理解するのには必要ない．
 
-階乗も和の記号も漸化式も使わず，足し算，切り捨ての引き算，掛け算，切り捨ての割り算，余り，べき乗だけを**決まった回数**使って数列を表せるか，という問いがある．このような式は算術項（arithmetic term）と呼ばれる．この名前は Prunescu と Sauras-Altuzarra らの近年の論文で使われているもので，ここでの演算の一覧は Shunia と Sauras-Altuzarra（arXiv:2312.00301）に従った．
+階乗も和の記号も漸化式も使わず，足し算，切り捨ての引き算，掛け算，切り捨ての割り算，余り，べき乗だけを**決まった回数**使って数列を表せるか，という問いがある．このような式は算術項（arithmetic term）と呼ばれる．この名前は Prunescu と Sauras-Altuzarra らの近年の論文で使われているもので，ここでの演算の一覧は Shunia と Sauras-Altuzarra（2025，arXiv:2312.00301）に従った．
 
 これらの演算は，どれも 0 以上の整数の上の演算である．「切り捨ての引き算」は $a \mathbin{\dot{-}} b = \max(a - b, 0)$ のことで，普通の引き算の結果が負になるときだけ $0$ に置き換える．たとえば $5 \mathbin{\dot{-}} 3 = 2$ ， $3 \mathbin{\dot{-}} 5 = 0$ である．普通の引き算では結果が 0 以上の整数からはみ出すことがあるので，この引き算を使う．この文書の冒頭の式に出てくる引き算は $4^{n+1} - 2$ と $4^{n+1} - 1$ の 2 つで，どちらも負にならないので，普通の引き算と同じ値になる．余りは $a \bmod b = a \mathbin{\dot{-}} b \lfloor a/b \rfloor$ と書けるので，この一覧から外しても書ける式は変わらない．
 
 - Mazzanti（2002）は，Kalmár 初等関数（増え方が指数関数の有限回の合成で抑えられる，非常に広いクラスの関数）がすべて算術項で書けることを示した．より正確には，Prunescu，Sauras-Altuzarra，Shunia（2025）の説明によれば，足し算・切り捨ての引き算・掛け算・整数の割り算・べき乗だけで足りる（余りは要らない）ことを示している．
-- 近年，Prunescu と Sauras-Altuzarra（2024）が階乗の算術項を与え，Prunescu，Sauras-Altuzarra，Shunia（2025）は，足し算・余り・ $2^x$ だけで足りることを示している．Shunia（2024）は，クロネッカー置換を使って線形漸化式を満たす数列の式を導いている．その定理 5.1 は中心二項係数の算術項で， $n \ge 1$ について $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ である．これは多項式環の剰余環での計算から得られたもので，§1.3 の式とは別の式である．Shunia と Sauras-Altuzarra（arXiv:2312.00301）は，「**多項式**の係数は，十分大きな基数で評価した値の桁として取り出せる」という形の定理をもとに，二項係数の和などの算術項を与えている．
+- 近年，Prunescu と Sauras-Altuzarra（2024）が階乗の算術項を与え，Prunescu，Sauras-Altuzarra，Shunia（2025）は，足し算・余り・ $2^x$ だけで足りることを示している．Shunia（2024）は，クロネッカー置換を使って線形漸化式を満たす数列の式を導いている．その定理 5.1 は中心二項係数の算術項で， $n \ge 1$ について $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ である．これは多項式環の剰余環での計算から得られたもので，§1.3 の式とは別の式である．Shunia と Sauras-Altuzarra（2025）は，「**多項式**の係数は，十分大きな基数で評価した値の桁として取り出せる」という形の定理をもとに，二項係数の和などの算術項を与えている．
 - これらの研究は，主に多項式（掛け算で桁を作る形）を扱っている．今回のように $(B-1)^m$ で**割って**べき級数に展開する形の，カタラン数や中心二項係数の式は，2026 年 12 月 8 日の時点で，調べた範囲の文献にも OEIS にも見つからなかった（見落としの可能性はある）．近いものとしては，Shunia と Sauras-Altuzarra の論文に， $2^n - 1$ で割って二項係数の部分和を得る式がある．
 
 カタラン数のよく知られた式 $\binom{2n}{n}/(n+1)$ は，二項係数（つまり階乗）を使っているので，**そのままの形では**算術項ではない（二項係数は算術項で書けるので，カタラン数が算術項で書けること自体は，以前から分かっていた）．
@@ -221,7 +221,7 @@ F_n = \left\lfloor \frac{2^{(n+1)^2}}{4^{n+1} - 2^{n+1} - 1} \right\rfloor \bmod
 - S. Mazzanti, "Plain bases for classes of primitive recursive functions", *Math. Log. Q.* 48 (2002), 93–104．
 - D. Harvey, "Faster polynomial multiplication via multipoint Kronecker substitution", *J. Symbolic Comput.* 44 (2009), 1502–1510．[arXiv:0712.4046](https://arxiv.org/abs/0712.4046)
 - J. M. Shunia, "Polynomial quotient rings and Kronecker substitution for deriving combinatorial identities", [arXiv:2404.00332](https://arxiv.org/abs/2404.00332) (2024)．
-- J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (2023)．
+- J. M. Shunia, L. Sauras-Altuzarra, "Arithmetic terms for multinomial coefficient sums", [arXiv:2312.00301](https://arxiv.org/abs/2312.00301) (第 12 版，2025．初版は 2023)．
 - M. Prunescu, L. Sauras-Altuzarra, "An arithmetic term for the factorial function", *Examples and Counterexamples* 5 (2024), 100136．
 - M. Prunescu, L. Sauras-Altuzarra, J. M. Shunia, "A minimal substitution basis for the Kalmár elementary functions", [arXiv:2505.23787](https://arxiv.org/abs/2505.23787) (2025)．
 
