@@ -223,7 +223,7 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 | Digit extraction | Kronecker substitution $x = 1/B$, $B = 4^{n+1}$ |
 | The tail | The tail lies in $(-1, 0]$, hence the ceiling |
 | Context | Representation of sequences by arithmetic terms (Mazzanti; Prunescu, Sauras-Altuzarra, Shunia) |
-| Applications | Arithmetic terms for other sequences, whole rows of the triangle, computer algebra, the MRDP theorem, a template for formal proofs |
+| Applications | Other sequences, whole rows of the triangle, computer algebra, the MRDP theorem, a template for formal proofs |
 
 ---
 
