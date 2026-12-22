@@ -14,29 +14,10 @@ The proof itself is in [proof.md](proof.md) and [CatalanDigit.lean](../lean/Cata
 
 ## 1. Background
 
-### 1.0 How it started
+### 1.1 How it started
 The formula came up while shortening a Lean program that prints the Catalan numbers, as a code golf exercise (writing a program in as few characters as possible). Along the way, the classical trick of reading binomial coefficients as the digits of $(B+1)^m$ (§1.2) turned into the opposite move: **divide** by $(B-1)^m$, expand as a power series, and read the coefficients as digits.
 
 Writing this "dividing" idea as a mathematical formula gave the formula for the central binomial coefficients (§1.3). Replacing the generating function by $(1-2x)/(1-x)^{n+2}$, in order to remove the final division by $n+1$, gave the formula for the Catalan numbers, which is now listed in A000108.
-
-### 1.1 Arithmetic terms
-Can a sequence be written with a **fixed number** of additions, truncated subtractions, multiplications, integer divisions (rounded down), remainders and exponentiations, with no factorials, no summation signs and no recurrences? Such an expression is called an *arithmetic term*. The name is used in recent papers of Prunescu, Sauras-Altuzarra and coauthors; the list of operations here follows Shunia and Sauras-Altuzarra (arXiv:2312.00301).
-
-All of these operations are on the non-negative integers. The *truncated subtraction* is $a \mathbin{\dot{-}} b = \max(a - b, 0)$: ordinary subtraction, except that a negative result is replaced by $0$. For example, $5 \mathbin{\dot{-}} 3 = 2$ and $3 \mathbin{\dot{-}} 5 = 0$. It is used because the result of an ordinary subtraction can leave the non-negative integers. In the formula at the top of this note the two subtractions, $4^{n+1} - 2$ and $4^{n+1} - 1$, are never negative, so there they agree with ordinary subtraction. The remainder is redundant in this list, since $a \bmod b = a \mathbin{\dot{-}} b \lfloor a/b \rfloor$.
-
-- Mazzanti (2002) showed that every Kalmár elementary function (a very wide class of functions of at most iterated-exponential growth) can be written as an arithmetic term. More precisely, according to Prunescu, Sauras-Altuzarra and Shunia (2025), he showed that addition, truncated subtraction, multiplication, integer division and exponentiation suffice (no remainder is needed).
-- More recently, Prunescu and Sauras-Altuzarra (2024) gave an arithmetic term for the factorial, and Prunescu, Sauras-Altuzarra and Shunia (2025) showed that addition, remainder and $2^x$ suffice. Shunia (2024) derives formulas for sequences satisfying linear recurrences by Kronecker substitution; his Theorem 5.1 is an arithmetic term for the central binomial coefficients, $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ for $n \ge 1$, obtained by a computation in a quotient of a polynomial ring. It is a different formula from the one in §1.3. Shunia and Sauras-Altuzarra (arXiv:2312.00301) give arithmetic terms for sums of binomial coefficients and related quantities, starting from a theorem of the form "the coefficients of a **polynomial** can be read off as the digits of its value at a large enough base".
-- These works are mostly about polynomials (digits produced by multiplication). As of 8 December 2026, I did not find, in the literature I searched or in the OEIS, the formulas for the Catalan numbers or the central binomial coefficients obtained by **dividing** by $(B-1)^m$ and expanding a power series (I may have missed something). The closest relative I know of is a formula in the paper of Shunia and Sauras-Altuzarra that obtains partial sums of binomial coefficients by dividing by $2^n - 1$.
-
-The usual closed form $\binom{2n}{n}/(n+1)$ uses a binomial coefficient (that is, factorials), so it is not an arithmetic term **as written**. (Binomial coefficients themselves can be written as arithmetic terms, so it was already known that the Catalan numbers have one.)
-
-The formula above uses a ceiling, which is not in the list of operations. But for positive integers $P$, $Q$ we have $\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$, so it can be rewritten with a rounded-down division. With $P = 4^{(n+1)(2n+1)}(4^{n+1}-2)$ and $Q = (4^{n+1}-1)^{n+2}$,
-
-```math
-C_n = \left\lfloor \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}} \right\rfloor \bmod 4^{n+1}
-```
-
-which uses only the listed operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction (the rewritten formula was checked numerically for $0 \le n < 80$). The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
 
 ### 1.2 Starting point: binomial coefficients as digits
 The prototype of this kind of formula is the identity
@@ -61,6 +42,27 @@ Applying the same idea to a **power series** instead of a **polynomial** gives a
 (The central binomial coefficients are OEIS A000984. The formula is proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod`.)
 
 A Catalan number is $\binom{2n}{n}$ minus a correction, so we put the same correction into the generating function. This gives $(1-2x)/(1-x)^{n+2}$, and the Catalan formula is this generating function read in the same way. Because of the correction, some coefficients become negative, and the floor turns into a ceiling (§2.4).
+
+### 1.4 Context: arithmetic terms and related work
+This subsection places the formula in the literature. It is not needed to follow the formula or its proof.
+
+Can a sequence be written with a **fixed number** of additions, truncated subtractions, multiplications, integer divisions (rounded down), remainders and exponentiations, with no factorials, no summation signs and no recurrences? Such an expression is called an *arithmetic term*. The name is used in recent papers of Prunescu, Sauras-Altuzarra and coauthors; the list of operations here follows Shunia and Sauras-Altuzarra (arXiv:2312.00301).
+
+All of these operations are on the non-negative integers. The *truncated subtraction* is $a \mathbin{\dot{-}} b = \max(a - b, 0)$: ordinary subtraction, except that a negative result is replaced by $0$. For example, $5 \mathbin{\dot{-}} 3 = 2$ and $3 \mathbin{\dot{-}} 5 = 0$. It is used because the result of an ordinary subtraction can leave the non-negative integers. In the formula at the top of this note the two subtractions, $4^{n+1} - 2$ and $4^{n+1} - 1$, are never negative, so there they agree with ordinary subtraction. The remainder is redundant in this list, since $a \bmod b = a \mathbin{\dot{-}} b \lfloor a/b \rfloor$.
+
+- Mazzanti (2002) showed that every Kalmár elementary function (a very wide class of functions of at most iterated-exponential growth) can be written as an arithmetic term. More precisely, according to Prunescu, Sauras-Altuzarra and Shunia (2025), he showed that addition, truncated subtraction, multiplication, integer division and exponentiation suffice (no remainder is needed).
+- More recently, Prunescu and Sauras-Altuzarra (2024) gave an arithmetic term for the factorial, and Prunescu, Sauras-Altuzarra and Shunia (2025) showed that addition, remainder and $2^x$ suffice. Shunia (2024) derives formulas for sequences satisfying linear recurrences by Kronecker substitution; his Theorem 5.1 is an arithmetic term for the central binomial coefficients, $\binom{2n}{n} = \bigl((4^n+1)^{2n} \bmod (4^{n(n+1)}+1)\bigr) \bmod (4^n-1)$ for $n \ge 1$, obtained by a computation in a quotient of a polynomial ring. It is a different formula from the one in §1.3. Shunia and Sauras-Altuzarra (arXiv:2312.00301) give arithmetic terms for sums of binomial coefficients and related quantities, starting from a theorem of the form "the coefficients of a **polynomial** can be read off as the digits of its value at a large enough base".
+- These works are mostly about polynomials (digits produced by multiplication). As of 8 December 2026, I did not find, in the literature I searched or in the OEIS, the formulas for the Catalan numbers or the central binomial coefficients obtained by **dividing** by $(B-1)^m$ and expanding a power series (I may have missed something). The closest relative I know of is a formula in the paper of Shunia and Sauras-Altuzarra that obtains partial sums of binomial coefficients by dividing by $2^n - 1$.
+
+The usual closed form $\binom{2n}{n}/(n+1)$ uses a binomial coefficient (that is, factorials), so it is not an arithmetic term **as written**. (Binomial coefficients themselves can be written as arithmetic terms, so it was already known that the Catalan numbers have one.)
+
+The formula above uses a ceiling, which is not in the list of operations. But for positive integers $P$, $Q$ we have $\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$, so it can be rewritten with a rounded-down division. With $P = 4^{(n+1)(2n+1)}(4^{n+1}-2)$ and $Q = (4^{n+1}-1)^{n+2}$,
+
+```math
+C_n = \left\lfloor \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}} \right\rfloor \bmod 4^{n+1}
+```
+
+which uses only the listed operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction (the rewritten formula was checked numerically for $0 \le n < 80$). The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
 
 ---
 
