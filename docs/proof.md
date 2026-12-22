@@ -34,7 +34,7 @@ This is a written-out version of the proof formalized in Lean 4 + Mathlib ([`Cat
 \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} = \sum_{k=0}^{\infty} d_k B^{\,n-k} .
 ```
 
-The terms with $k \le n$ form an integer whose last base $B$ digit is $d_n = C_n$. The coefficient $d_{n+1}$ is zero, and the remaining coefficients are negative and small compared with the powers of $B$. So the terms with $k > n$ add up to a number in $(-1, 0]$, and taking the ceiling removes them.
+The terms with $k \le n$ form an integer whose last base $B$ digit is $d_n = C_n$. The coefficient $d_{n+1}$ is zero, and the remaining coefficients are negative, with absolute values that grow by a factor of at most $4$ at each step (Lemma 1.5). So the terms with $k > n$ add up to a number in $(-1, 0]$, and taking the ceiling removes them.
 
 The base $4^{n+1}$ is not special. Sections 1–4 prove the formula for a general base $B$ under a condition on the tail, and Section 5 turns this into an exact statement:
 
@@ -121,7 +121,7 @@ By the symmetry of the binomial coefficients, Lemma 1.1 can also be written as
 d_k = \binom{n+k}{k} - \binom{n+k}{k-1} \qquad (k \ge 0),
 ```
 
-which for $k = 0$ is $d_0 = 1$. We call this the *ballot form* of $d_k$.
+which for $k = 0$ is $d_0 = 1$. This is the formula for the entries of Catalan's triangle ([OEIS A009766](https://oeis.org/A009766)), which are also called ballot numbers. We call it the *ballot form* of $d_k$.
 
 ### Lemma 1.2 (the coefficient after the last digit vanishes)
 
@@ -356,7 +356,7 @@ Lean: [`catalan_eq_ceil_mod_iff`](../lean/CatalanDigit.lean#L336-L368), [`catala
 **Remarks.**
 
 - For $B = 2$ the value inside the ceiling is $0$, so the formula fails for every $n$. For $B = 1$ the denominator vanishes.
-- For $(n, B) = (2, 3)$ the tail is $T = 243/16 - 17 = -1.8125 < -1$, so the ceiling is $N - 1$ instead of $N$.
+- For $(n, B) = (2, 3)$ the tail is $T = 243/16 - 17 = -29/16 < -1$, so the ceiling is $N - 1$ instead of $N$.
 - The smallest base is $C_n + 1$ for $n \ge 3$. Using it requires knowing $C_n$, so the interest of Theorem 2 lies in bases given by a formula in $n$: a base $b(n) \ge 3$ works exactly when $b(n) > C_n$.
 
 ## 6. The bases $4^{n+1}$ and $4^n$
@@ -365,7 +365,7 @@ Lean: [`catalan_eq_ceil_mod_iff`](../lean/CatalanDigit.lean#L336-L368), [`catala
 
 Lean: [`catalan_eq_ceil_mod`](../lean/CatalanDigit.lean#L381-L392)
 
-For this base and $n \ge 1$, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4)$, so the tail is very small. Moreover the base $B$ digits of $\lceil V \rceil$ are exactly $d_0, \dots, d_n$: row $n$ of Catalan's triangle (Proposition 6 below).
+For this base and $n \ge 1$, $C_{n+1} \le 4^{n+1} = B$ gives $T \ge -1/(B-4) \ge -1/12$. Moreover the base $B$ digits of $\lceil V \rceil$ are exactly $d_0, \dots, d_n$: row $n$ of Catalan's triangle (Proposition 6 below).
 
 > **Corollary 3 (base $4^n$).** For every integer $n \ge 1$,
 >
@@ -410,7 +410,7 @@ The condition $C_n < B$ cannot be weakened, because $d_n = C_n$ has to be a digi
 0 \le d_0 \le d_1 \le \dots \le d_n = C_n .
 ```
 
-In this step we write $d_k^{(n)}$ for $d_k$, to show the dependence on $n$. First, $d_k^{(n)} \ge 0$ for $0 \le k \le n$. This is clear for $k = 0$. For $k = m + 1 \le n$, Lemma 1.1 gives $d_{m+1}^{(n)} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$, where $(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ and $m + 1 \le n + 1$.
+In this step we write $d_k^{(n)}$ for $d_k$, to show the dependence on $n$. First, $d_k^{(n)} \ge 0$ for $0 \le k \le n$. This is clear for $k = 0$. For $k = m + 1 \le n$, Lemma 1.1 gives $d_{m+1}^{(n)} = \binom{m+n+1}{n} - \binom{m+n+1}{n+1}$, where $(n+1)\binom{m+n+1}{n+1} = (m+1)\binom{m+n+1}{n}$ and $m + 1 \le n + 1$, so $\binom{m+n+1}{n+1} \le \binom{m+n+1}{n}$.
 
 Lean: [`d_digit_bounds`](../lean/CatalanDigit.lean#L411-L429)
 
@@ -462,7 +462,7 @@ The same method applies to the series $1/(1-x)^{n+1} = \sum_{k \ge 0} \binom{n+k
 >
 > Lean: [`centralBinom_eq_floor_mod_iff`](../lean/CatalanDigit.lean#L767-L853), [`centralBinom_eq_floor_mod`](../lean/CatalanDigit.lean#L855-L868)
 
-Unlike in Theorem 2, there is no exceptional case, and the threshold is not the number $\binom{2n}{n}$ itself but the first coefficient of the tail.
+Unlike in Theorem 2, there is no exceptional case, and the threshold is not the number $\binom{2n}{n}$ itself but the first coefficient of the tail, $\binom{2n+1}{n}$. Theorem 4 is proved in Sections 7.1–7.4.
 
 ### 7.1 The tail
 
@@ -480,7 +480,7 @@ N' = \sum_{k=0}^{n} \binom{n+k}{k} B^{\,n-k}, \qquad T' = \sum_{j=0}^{\infty} a_
 
 The last term of $N'$ is $\binom{2n}{n}$ and the other terms are multiples of $B$, so $N' \equiv \binom{2n}{n} \pmod B$.
 
-The coefficients satisfy $(j+n+2)  a_{j+1} = (j+2n+2)  a_j < 2(j+n+2)  a_j$, so $a_{j+1} < 2 a_j$ and $a_j \le 2^j a_0$, with strict inequality for $j = 1$.
+The coefficients satisfy $(j+n+2)  a_{j+1} = (j+2n+2)  a_j < 2(j+n+2)  a_j$, so $a_{j+1} < 2 a_j$ and $a_j \le 2^j a_0$. In particular $a_1 < 2 a_0$, which is why the upper bound in (2) below is strict.
 
 Lean: [`choose_tail_le`](../lean/CatalanDigit.lean#L572-L590), [`choose_tail_one_lt`](../lean/CatalanDigit.lean#L592-L602)
 
