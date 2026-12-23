@@ -357,7 +357,7 @@ Lean: [`catalan_eq_ceil_mod_iff`](../lean/CatalanDigit.lean#L336-L368), [`catala
 
 - For $B = 2$ the value inside the ceiling is $0$, so the formula fails for every $n$. For $B = 1$ the denominator vanishes.
 - For $(n, B) = (2, 3)$ the tail is $T = 243/16 - 17 = -29/16 < -1$, so the ceiling is $N - 1$ instead of $N$.
-- The smallest base is $C_n + 1$ for $n \ge 3$. Using it requires knowing $C_n$, so the interest of Theorem 2 lies in bases given by a formula in $n$: a base $b(n) \ge 3$ works exactly when $b(n) > C_n$.
+- The smallest base is $C_n + 1$ for $n \ge 3$. Using it requires knowing $C_n$, so the interest of Theorem 2 lies in bases given by a formula in $n$: a base $b(n) \ge 3$ works exactly when $b(n) > C_n$ (apart from the case $(n, b(n)) = (2, 3)$).
 
 ## 6. The bases $4^{n+1}$ and $4^n$
 

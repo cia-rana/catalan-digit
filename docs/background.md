@@ -147,7 +147,7 @@ For $B = 2$ the value inside the ceiling is $0$, so the equality on the left fai
 | $4^n$ | holds for all $n \ge 1$ (`catalan_eq_ceil_mod_four_pow` in Lean) |
 | $2^{2n-1}$ | holds for $n \ge 2$ (from $(n+1)\,C_n \le 4^n$ we get $C_n < 2^{2n-1}$); fails for $n = 1$, where the base is $2$ |
 
-**What this means.** The smallest base $C_n + 1$ is of no use for computing $C_n$, since it presupposes $C_n$. The point is that a base $b(n) \ge 3$ given by an expression in $n$ can be used exactly when $b(n) > C_n$.
+**What this means.** The smallest base $C_n + 1$ is of no use for computing $C_n$, since it presupposes $C_n$. The point is that a base $b(n) \ge 3$ given by an expression in $n$ can be used exactly when $b(n) > C_n$ (apart from the case $(n, b(n)) = (2, 3)$).
 
 **All the digits.** The coefficients satisfy $0 \le d_0 \le d_1 \le \dots \le d_n = C_n$. So if $C_n < B$, all of $d_0, \dots, d_n$ are smaller than $B$. Hence, for every base for which the formula holds, the base $B$ digits of the integer obtained by the ceiling are $d_0, \dots, d_n$, and the whole row of Catalan's triangle can be read off (Proposition 6 in [proof.md](proof.md); `ceil_digit` in Lean).
 
