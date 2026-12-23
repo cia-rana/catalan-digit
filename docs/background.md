@@ -15,9 +15,9 @@ The proof itself is in [proof.md](proof.md) and [CatalanDigit.lean](../lean/Cata
 ## 1. Background
 
 ### 1.1 How it started
-The formula came up while shortening a Lean program that prints the Catalan numbers, as a code golf exercise (writing a program in as few characters as possible). Along the way, the classical trick of reading binomial coefficients as the digits of a power of $B+1$ (§1.2) turned into the opposite move: **divide** by a power of $B-1$, expand as a power series, and read the coefficients as digits.
+The formula came up while shortening a Lean program that prints the Catalan numbers, as a code golf exercise (writing a program in as few characters as possible). Along the way the following idea came up. Let $B \ge 2$ be an integer (the base). The classical trick (§1.2) writes a power of $B+1$ in base $B$ and reads binomial coefficients as its digits. The opposite move is to **divide** a power of $B$ by a power of $B-1$: the quotient expands as a power series in $1/B$, and its coefficients line up as digits.
 
-Writing this "dividing" idea as a mathematical formula gave the formula for the central binomial coefficients (§1.3). Dividing a central binomial coefficient by $n+1$ gives a Catalan number; replacing the generating function by $(1-2x)/(1-x)^{n+2}$, in order to remove this division, gave the formula for the Catalan numbers, which is now listed in A000108.
+Writing this "dividing" idea as a mathematical formula gave the formula for the central binomial coefficients (§1.3). Dividing a central binomial coefficient by $n+1$ gives a Catalan number; replacing the power series $1/(1-x)^{n+1}$ by $(1-2x)/(1-x)^{n+2}$, in order to remove this division by $n+1$, gave the formula for the Catalan numbers, which is now listed in A000108.
 
 ### 1.2 Starting point: binomial coefficients as digits
 The prototype of this kind of formula is the identity
@@ -37,7 +37,7 @@ Now apply the same idea to a **power series** instead of a **polynomial**, namel
 \frac{1}{(1-x)^{n+1}} = \sum_{k\ge 0} \binom{n+k}{k} x^k ,
 ```
 
-whose coefficient of $x^n$ is $\binom{2n}{n}$. Substituting $x = 1/B$ with $B = 4^{n+1}$, multiplying by $B^n$ and extracting the last digit gives a formula for the central binomial coefficients:
+whose coefficient of $x^n$ is $\binom{2n}{n}$. (This series is the generating function of the sequence $\binom{n+k}{k}$; see §2.1 for generating functions.) Substitute $x = 1/B$ with $B = 4^{n+1}$, multiply by $B^n$ and round down to an integer. The last base $B$ digit of that integer (the units digit) gives a formula for the central binomial coefficients:
 
 ```math
 \binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{(4^{n+1}-1)^{n+1}} \right\rfloor \bmod 4^{n+1} .
@@ -45,7 +45,7 @@ whose coefficient of $x^n$ is $\binom{2n}{n}$. Substituting $x = 1/B$ with $B = 
 
 (The central binomial coefficients are OEIS A000984. The formula is proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod`.)
 
-A Catalan number can be written as $C_n = \binom{2n}{n} - \binom{2n}{n+1}$. Subtracting $x/(1-x)^{n+2}$ from the generating function above makes the coefficient of $x^n$ exactly $C_n$ (§2.2). This gives $(1-2x)/(1-x)^{n+2}$, and the Catalan formula is this generating function read in the same way. Because of the subtraction, some coefficients become negative, and the floor turns into a ceiling (§2.4).
+A Catalan number can be written as $C_n = \binom{2n}{n} - \binom{2n}{n+1}$. Subtracting $x/(1-x)^{n+2}$ from $1/(1-x)^{n+1}$ makes the coefficient of $x^n$ exactly $C_n$ (§2.2). This gives $(1-2x)/(1-x)^{n+2}$, and the Catalan formula is the result of the same steps applied to this generating function (substitute $x = 1/B$, multiply by $B^n$, take the last digit). Because of the subtraction, the coefficients from $x^{n+2}$ on become negative, and the floor turns into a ceiling (§2.4).
 
 ### 1.4 Context: arithmetic terms and related work
 This subsection places the formula in the literature. It is not needed to follow the formula or its proof.
@@ -60,13 +60,13 @@ All of these operations are on the non-negative integers. The *truncated subtrac
 
 The usual closed form $\binom{2n}{n}/(n+1)$ uses a binomial coefficient (that is, factorials), so it is not an arithmetic term **as written**. (Binomial coefficients themselves can be written as arithmetic terms, so it was already known that the Catalan numbers have one.)
 
-The formula above uses a ceiling, which is not in the list of operations. But for positive integers $P$, $Q$ we have $\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$, so it can be rewritten with a rounded-down division. With $P = 4^{(n+1)(2n+1)}(4^{n+1}-2)$ and $Q = (4^{n+1}-1)^{n+2}$,
+The formula at the top of this note uses a ceiling, which is not one of the six operations listed at the beginning of this subsection. But for positive integers $P$, $Q$ we have $\lceil P/Q \rceil = \lfloor (P+Q-1)/Q \rfloor$, so it can be rewritten with a rounded-down division. With $P = 4^{(n+1)(2n+1)}(4^{n+1}-2)$ and $Q = (4^{n+1}-1)^{n+2}$,
 
 ```math
 C_n = \left\lfloor \frac{4^{(n+1)(2n+1)}(4^{n+1}-2) + (4^{n+1}-1)^{n+2} - 1}{(4^{n+1}-1)^{n+2}} \right\rfloor \bmod 4^{n+1}
 ```
 
-which uses only the listed operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction. The ceiling form is used here because it shows the mechanism: the tail is negative, so we round up.
+which uses only those six operations. Here too every subtraction has a positive result, so it agrees with truncated subtraction. The ceiling form is used here because it shows the mechanism (§2.4): the terms that are not read as digits add up to a negative number, and rounding up removes them.
 
 ---
 
@@ -82,15 +82,15 @@ The generating function used in the Catalan formula is $(1-2x)/(1-x)^{n+2}$. Wri
 \frac{1-2x}{(1-x)^{n+2}} = \frac{1}{(1-x)^{n+1}} - \frac{x}{(1-x)^{n+2}} ,
 ```
 
-so the coefficient of $x^k$ is
+so the coefficient of $x^k$, which we call $d_k$, is
 
 ```math
-T(n,k) = \binom{n+k}{k} - \binom{n+k}{k-1} = \binom{n+k}{k}\frac{n+1-k}{n+1} .
+d_k = \binom{n+k}{k} - \binom{n+k}{k-1} = \binom{n+k}{k}\frac{n+1-k}{n+1} .
 ```
 
 For $k \le n$ these are the entries of Catalan's triangle (A009766), also called ballot numbers: the number of lattice paths with $n$ steps up and $k$ steps right that do not cross the diagonal. The difference is exactly André's **reflection principle**: count the paths that cross the diagonal by reflecting them, and subtract.
 
-For $k = n$ we get $T(n,n) = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classical derivation of the Catalan numbers. Moreover $T(n, n+1) = 0$, and $T(n,k) < 0$ for $k \ge n+2$.
+For $k = n$ we get $d_n = \binom{2n}{n} - \binom{2n}{n+1} = C_n$, the classical way of writing a Catalan number as a difference of binomial coefficients. Moreover $d_{n+1} = 0$, and $d_k < 0$ for $k \ge n+2$.
 
 ### 2.3 Kronecker substitution: put $x = 1/B$ and read digits
 Substituting $x = 1/B$ in a power series $f(x) = \sum_k a_k x^k$ and multiplying by $B^{m}$ gives
@@ -107,7 +107,7 @@ A power series has infinitely many terms, so two things are needed.
 2. **The tail can be rounded away**: the sum of the terms with negative powers of $B$ (the tail) must have a constant sign and absolute value less than $1$.
 
 ### 2.4 Floor or ceiling: decided by the sign of the tail
-Let $T$ be the sum of the tail and $N$ the integer we want; the value is $N + T$.
+Let $T$ be the sum of the tail and $N$ the sum of the other terms (the integer whose digits we want), so that $B^m f(1/B) = N + T$.
 
 - If $0 \le T < 1$, then $\lfloor N+T \rfloor = N$: use **floor** (the formula for the central binomial coefficients; the coefficients of the tail are all positive).
 - If $-1 < T \le 0$, then $\lceil N+T \rceil = N$: use **ceiling** (the Catalan formula; by §2.2 the coefficients of the tail are zero or negative).
@@ -118,7 +118,7 @@ The base has two jobs.
 - **The last digit fits**: $C_n \le \binom{2n}{n} \le 4^n < B$.
 - **The tail is greater than $-1$**: by the estimate below.
 
-The first nonzero coefficient of the tail is $T(n, n+2) = -C_{n+1}$, and the absolute values of the following ones grow by a factor of at most $4$ at each step. So for $B \ge 5$, comparison with a geometric series gives
+The first nonzero coefficient of the tail is $d_{n+2} = -C_{n+1}$, and the absolute values of the following ones grow by a factor of at most $4$ at each step. So for $B \ge 5$, comparison with a geometric series gives
 
 ```math
 -\frac{C_{n+1}}{B(B-4)} \le T \le 0 .
@@ -126,7 +126,7 @@ The first nonzero coefficient of the tail is $T(n, n+2) = -C_{n+1}$, and the abs
 
 For $B = 4^{n+1}$ with $n \ge 1$ we have $C_{n+1} \le 4^{n+1} = B$, hence $T \ge -1/(B-4) \ge -1/12$. For $n = 0$ the base is $4$ and the estimate does not apply; a direct computation gives $T = -1/9$.
 
-The base $4^{n+1}$ was chosen because it includes $n = 0$ and makes the tail estimate short. Smaller bases also work (§2.6).
+The base $4^{n+1}$ was chosen because it works for every $n \ge 0$ (the base $4^n$, for example, cannot be used for $n = 0$) and makes the tail estimate short. Smaller bases also work (§2.6).
 
 ### 2.6 Which bases work
 The two jobs of the base turn out to be one. For an integer $B \ge 3$, apart from the single case $(n, B) = (2, 3)$,
@@ -135,7 +135,7 @@ The two jobs of the base turn out to be one. For an integer $B \ge 3$, apart fro
 C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\Longleftrightarrow\qquad C_n < B .
 ```
 
-For $B = 2$ the value inside the ceiling is $0$, so the formula fails. Hence the smallest base is $C_n + 1$ for $n \ge 3$ (and $3, 3, 4$ for $n = 0, 1, 2$).
+For $B = 2$ the value inside the ceiling is $0$, so the equality on the left fails for every $n$. These two facts show that the smallest base is $C_n + 1$ for $n \ge 3$ (and $3, 3, 4$ for $n = 0, 1, 2$).
 
 **Why.** A remainder modulo $B$ is smaller than $B$, so $C_n < B$ is necessary. Conversely, if $C_n < B$ and $B \ge 8$, then $C_{n+1} \le 4C_n \le 4(B-1) < B(B-4)$, so $T > -1$ by the estimate of §2.5, and the ceiling removes the tail. The bases $3 \le B \le 7$ force $n \le 3$ and are checked one by one; the only failure is $(2, 3)$, where $T = -29/16$. The full proof is in [proof.md](proof.md), Sections 3–5.
 
@@ -149,11 +149,17 @@ For $B = 2$ the value inside the ceiling is $0$, so the formula fails. Hence the
 
 **What this means.** The smallest base $C_n + 1$ is of no use for computing $C_n$, since it presupposes $C_n$. The point is that a base $b(n) \ge 3$ given by an expression in $n$ can be used exactly when $b(n) > C_n$.
 
-**All the digits.** The last digit $T(n,n) = C_n$ is the largest one: $0 \le T(n,0) \le T(n,1) \le \dots \le T(n,n)$. So as soon as the last digit fits, all the digits fit, and the whole row of Catalan's triangle can be read off for every base for which the formula holds (Proposition 6 in [proof.md](proof.md); `ceil_digit` in Lean).
+**All the digits.** The coefficients satisfy $0 \le d_0 \le d_1 \le \dots \le d_n = C_n$. So if $C_n < B$, all of $d_0, \dots, d_n$ are smaller than $B$. Hence, for every base for which the formula holds, the base $B$ digits of the integer obtained by the ceiling are $d_0, \dots, d_n$, and the whole row of Catalan's triangle can be read off (Proposition 6 in [proof.md](proof.md); `ceil_digit` in Lean).
 
-**The Lean proof.** [CatalanDigit.lean](../lean/CatalanDigit.lean) proves the series argument once, for a base $b \ge 5$ with $C_{n+1} < b(b-4)$ and $C_n < b$ (`catalan_eq_ceil_mod_of_lt`), and then the equivalence above (`catalan_eq_ceil_mod_iff`).
+**The Lean proof.** [CatalanDigit.lean](../lean/CatalanDigit.lean) proves the series argument once, for a base $B \ge 5$ with $C_{n+1} < B(B-4)$ and $C_n < B$ (`catalan_eq_ceil_mod_of_lt`), and then the equivalence at the beginning of this subsection (`catalan_eq_ceil_mod_iff`).
 
-**The central binomial coefficients.** For an integer $B \ge 2$, the formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, with no exception (proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod_iff`). Here the threshold is governed not by $\binom{2n}{n}$ but by the first coefficient of the tail, $\binom{2n+1}{n}$: the tail is positive and its first term is $\binom{2n+1}{n}/B$, which must be less than $1$.
+**The central binomial coefficients.** Replacing $4^{n+1}$ in the formula of §1.3 by an integer $B \ge 2$ gives
+
+```math
+\binom{2n}{n} = \left\lfloor \frac{B^{2n+1}}{(B-1)^{n+1}} \right\rfloor \bmod B .
+```
+
+This formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, with no exception (proved in [proof.md](proof.md), Section 7, and in Lean as `centralBinom_eq_floor_mod_iff`). Here the threshold is governed not by $\binom{2n}{n}$ but by the first coefficient of the tail, $\binom{2n+1}{n}$: the tail is positive and its first term is $\binom{2n+1}{n}/B$, which must be less than $1$.
 
 ---
 
@@ -185,12 +191,12 @@ The part with $k \le n$ is an integer, and its remainder modulo $B$ is $F_n$ bec
 \sum_{j \ge 1} \frac{2^{n+j-2}}{2^{(n+1)j}} = \frac{1}{4\,(1 - 2^{-n})} \le \frac{1}{2} .
 ```
 
-Hence the floor is the part with $k \le n$. For $n = 0$ the left side is $2/1 = 2$, and $2 \bmod 2 = 0 = F_0$.
+Hence the floor is the part with $k \le n$. For $n = 0$ we have $B = 2$, the value inside the floor is $2/(4-2-1) = 2$, and $2 \bmod 2 = 0 = F_0$.
 
 Representing integer sequences that satisfy a linear recurrence with constant coefficients (C-recursive sequences) by arithmetic terms is treated in general by Prunescu and Sauras-Altuzarra (2025). Shunia (2024) also derives formulas for such sequences by Kronecker substitution.
 
 ### 3.2 A whole row of the triangle from one division
-In the formula for the Catalan numbers, the integer before the $\bmod$ (the ceiling), written in base $B$, has not only $C_n$ as its last digit: **all** its digits are the entries $T(n,0), \dots, T(n,n)$ of Catalan's triangle. For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
+In the formula for the Catalan numbers, the integer before the $\bmod$ (the ceiling), written in base $B$, has not only $C_n$ as its last digit: **all** its digits are the entries $d_0, \dots, d_n$ of Catalan's triangle (§2.2). For $n = 4$ the digits are $1, 4, 9, 14, 14$, which is row 4 of A009766. So a single big-integer division yields a whole row of Catalan's triangle. This holds for every base for which the formula holds (Proposition 6 in [proof.md](proof.md)). In the same way, the digits in the formula for the central binomial coefficients are $\binom{n+k}{k}$ for $k = 0, \dots, n$, a diagonal of Pascal's triangle (Proposition 7).
 
 ### 3.3 Computer algebra: polynomial multiplication via integer multiplication
 Kronecker substitution is used in practice. Polynomials are converted to integers by evaluating them at a large base, multiplied with a fast big-integer multiplication (such as GMP's), and the digits of the product are read back as coefficients. Computer algebra libraries such as FLINT have polynomial multiplication routines of this kind (see also Harvey 2009).
@@ -220,7 +226,7 @@ The proof in [CatalanDigit.lean](../lean/CatalanDigit.lean) has the following st
 
 | Aspect | Content |
 | --- | --- |
-| Combinatorics | The Catalan number is the entry $T(n,n)$ of Catalan's triangle (a ballot number); by reflection, $\binom{2n}{n} - \binom{2n}{n+1}$ |
+| Combinatorics | The Catalan number is the last entry of row $n$ of Catalan's triangle (a ballot number); by reflection, $\binom{2n}{n} - \binom{2n}{n+1}$ |
 | Generating function | Row $n$ of Catalan's triangle is given by the coefficients of $x^0, \dots, x^n$ in $(1-2x)/(1-x)^{n+2}$ |
 | Digit extraction | Kronecker substitution $x = 1/B$, $B = 4^{n+1}$ |
 | The tail | The tail lies in $(-1, 0]$, hence the ceiling |

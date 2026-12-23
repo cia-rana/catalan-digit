@@ -28,11 +28,11 @@ $(1-2x)/(1-x)^{n+2}$ をべき級数に展開すると， $x^0, \dots, x^n$ の�
 C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\Longleftrightarrow\qquad C_n < B
 ```
 
-が成り立ちます．したがって，最小の基数は $n \ge 3$ のとき $C_n + 1$ です． $n$ の式で与えた 3 以上の基数は，上の例外を除いて，それが $C_n$ より大きいときに限って使えます．とくに，より小さい基数 $B = 4^n$ でも，すべての $n \ge 1$ で成り立ちます．
+が成り立ちます．したがって，最小の基数は $n \ge 3$ のとき $C_n + 1$ です． $n$ の式で与えた 3 以上の基数は，上の例外を除いて，それが $C_n$ より大きいとき，かつそのときに限って使えます．とくに，より小さい基数 $B = 4^n$ でも，すべての $n \ge 1$ で成り立ちます．
 
     a(n) = ceiling(4^(n*(2*n+1)) * (4^n-2) / (4^n-1)^(n+2)) mod 4^n
 
-また，式が成り立つときは，最後の桁だけでなく，整数の $B$ 進法の桁がすべてカタラン三角形の第 $n$ 行になります．
+また，式が成り立つときは，最後の桁だけでなく，切り上げた整数の $B$ 進法の桁がすべてカタラン三角形の第 $n$ 行になります．
 
 同じ方法で，切り上げの代わりに切り捨てを使うと，中心二項係数（[OEIS A000984](https://oeis.org/A000984)）の式も得られます．
 
@@ -40,7 +40,7 @@ C_n = \left\lceil \frac{B^{2n+1}(B-2)}{(B-1)^{n+2}} \right\rceil \bmod B \qquad\
 \binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{\bigl(4^{n+1}-1\bigr)^{n+1}} \right\rfloor \bmod 4^{n+1} \qquad (n \ge 0)
 ```
 
-$4^{n+1}$ を一般の基数 $B \ge 2$ に置き換えると，この式が成り立つのは $B \ge \binom{2n+1}{n} + 2$ のときに限ります．そのとき，整数の $B$ 進法の桁は $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ）です．
+$4^{n+1}$ を一般の基数 $B \ge 2$ に置き換えると，この式が成り立つのは $B \ge \binom{2n+1}{n} + 2$ のとき，かつそのときに限ります．そのとき，切り捨てた整数の $B$ 進法の桁は $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ）です．
 
 ## 内容
 
@@ -63,11 +63,11 @@ $4^{n+1}$ を一般の基数 $B \ge 2$ に置き換えると，この式が成�
 | `catalan_eq_ceil_mod` | このページの冒頭の式（基数 $4^{n+1}$ ，すべての $n \ge 0$ ） |
 | `catalan_eq_ceil_mod_iff` | $B \ge 3$ ， $(n, B) \ne (2, 3)$ のとき，基数 $B$ の式が成り立つことと $C_n < B$ は同値 |
 | `catalan_eq_ceil_mod_four_pow` | 基数 $4^n$ の式（すべての $n \ge 1$ ） |
-| `ceil_digit` | $B \ge 3$ ， $C_n < B$ ， $(n, B) \ne (2, 3)$ のとき，整数の $B$ 進法の桁はすべてカタラン三角形の第 $n$ 行 |
+| `ceil_digit` | $B \ge 3$ ， $C_n < B$ ， $(n, B) \ne (2, 3)$ のとき，切り上げた整数の $B$ 進法の桁はすべてカタラン三角形の第 $n$ 行 |
 | `catalan_triangle_digit` | 同じことを基数 $4^{n+1}$ について述べたもの |
 | `centralBinom_eq_floor_mod` | 基数 $4^{n+1}$ での $\binom{2n}{n}$ の式（すべての $n \ge 0$ ） |
 | `centralBinom_eq_floor_mod_iff` | $B \ge 2$ のとき，基数 $B$ での $\binom{2n}{n}$ の式が成り立つことと $B \ge \binom{2n+1}{n} + 2$ は同値 |
-| `floor_digit` | $B \ge \binom{2n+1}{n} + 2$ のとき，その整数の $B$ 進法の桁は $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ） |
+| `floor_digit` | $B \ge \binom{2n+1}{n} + 2$ のとき，切り捨てた整数の $B$ 進法の桁は $\binom{n+k}{k}$ （ $k = 0, \dots, n$ ） |
 
 ```lean
 theorem catalan_eq_ceil_mod (n : ℕ) :

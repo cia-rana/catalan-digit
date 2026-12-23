@@ -32,7 +32,7 @@ So the smallest base is $C_n + 1$ for $n \ge 3$, and a base $b(n) \ge 3$ given b
 
     a(n) = ceiling(4^(n*(2*n+1)) * (4^n-2) / (4^n-1)^(n+2)) mod 4^n
 
-Whenever the formula holds, all the base $B$ digits of the integer are row $n$ of Catalan's triangle, not only the last one.
+Whenever the formula holds, all the base $B$ digits of the integer obtained by the ceiling are row $n$ of Catalan's triangle, not only the last one.
 
 The same method, with a floor in place of the ceiling, gives a formula for the central binomial coefficients ([OEIS A000984](https://oeis.org/A000984)):
 
@@ -40,7 +40,7 @@ The same method, with a floor in place of the ceiling, gives a formula for the c
 \binom{2n}{n} = \left\lfloor \frac{4^{(n+1)(2n+1)}}{\bigl(4^{n+1}-1\bigr)^{n+1}} \right\rfloor \bmod 4^{n+1} \qquad (n \ge 0).
 ```
 
-With a base $B \ge 2$ in place of $4^{n+1}$, this formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, and then the base $B$ digits of the integer are $\binom{n+k}{k}$ for $k = 0, \dots, n$.
+With a base $B \ge 2$ in place of $4^{n+1}$, this formula holds exactly when $B \ge \binom{2n+1}{n} + 2$, and then the base $B$ digits of the integer obtained by the floor are $\binom{n+k}{k}$ for $k = 0, \dots, n$.
 
 ## Contents
 
@@ -63,11 +63,11 @@ With a base $B \ge 2$ in place of $4^{n+1}$, this formula holds exactly when $B 
 | `catalan_eq_ceil_mod` | the formula at the top of this page (base $4^{n+1}$), for all $n \ge 0$ |
 | `catalan_eq_ceil_mod_iff` | for $B \ge 3$ and $(n, B) \ne (2, 3)$: the formula with base $B$ holds if and only if $C_n < B$ |
 | `catalan_eq_ceil_mod_four_pow` | the base $4^n$, for all $n \ge 1$ |
-| `ceil_digit` | for every base $B \ge 3$ with $C_n < B$ and $(n, B) \ne (2, 3)$, all the base $B$ digits of the integer are row $n$ of Catalan's triangle |
+| `ceil_digit` | for every base $B \ge 3$ with $C_n < B$ and $(n, B) \ne (2, 3)$, all the base $B$ digits of the integer obtained by the ceiling are row $n$ of Catalan's triangle |
 | `catalan_triangle_digit` | the same for the base $4^{n+1}$ |
 | `centralBinom_eq_floor_mod` | the formula for $\binom{2n}{n}$ with base $4^{n+1}$, for all $n \ge 0$ |
 | `centralBinom_eq_floor_mod_iff` | for $B \ge 2$: the formula for $\binom{2n}{n}$ with base $B$ holds if and only if $B \ge \binom{2n+1}{n} + 2$ |
-| `floor_digit` | for every base $B \ge \binom{2n+1}{n} + 2$, the base $B$ digits of that integer are $\binom{n+k}{k}$, $k = 0, \dots, n$ |
+| `floor_digit` | for every base $B \ge \binom{2n+1}{n} + 2$, the base $B$ digits of the integer obtained by the floor are $\binom{n+k}{k}$, $k = 0, \dots, n$ |
 
 ```lean
 theorem catalan_eq_ceil_mod (n : ℕ) :

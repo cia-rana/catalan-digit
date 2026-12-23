@@ -320,7 +320,7 @@ so $N \equiv d_n \pmod B$, and $d_n = C_n$ by Lemma 1.3. Since $0 \le C_n < B$ b
 
 Lean: [`hsplit`](../lean/CatalanDigit.lean#L322-L330)
 
-Two points of this proof are used again below.
+Two points of this proof are used again in Section 6.
 
 - The equality $\lceil V \rceil = N$ needs only $B \ge 5$ and $C_{n+1} < B(B-4)$.
 - The last step uses only the shape $N = B\cdot(\text{integer}) + d_n$. It does not use that the other coefficients $d_0, \dots, d_{n-1}$ are smaller than $B$, although this is true (Proposition 6 in Section 6).
@@ -516,7 +516,7 @@ Lean: [`centralBinom_eq_floor_mod`](../lean/CatalanDigit.lean#L855-L868)
 
 ### 7.5 All the digits
 
-As for the Catalan numbers, whenever the formula holds, every base $B$ digit of the integer can be read off. The digits are $\binom{n}{0}, \binom{n+1}{1}, \dots, \binom{2n}{n}$, a diagonal of Pascal's triangle.
+As for the Catalan numbers, whenever the formula holds, every base $B$ digit of the integer obtained by the floor can be read off. The digits are $\binom{n}{0}, \binom{n+1}{1}, \dots, \binom{2n}{n}$, a diagonal of Pascal's triangle.
 
 > **Proposition 7 (all the digits, central binomial coefficients).** Let $n \ge 0$ and let $B \ge \binom{2n+1}{n} + 2$ be an integer. Then
 >
